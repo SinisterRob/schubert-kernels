@@ -79,3 +79,20 @@ fn common_descent_agrees_with_recurrence() {
     assert!(zeros > 0 && positive > 0);
     println!("{zeros} zeros and {positive} positive coefficients");
 }
+
+#[test]
+fn staircase_sweep() {
+    // Cross-checked with LRCalc 2.1. Even heights use two row widths.
+    for (k, expected) in [(5usize, 16u32), (6, 76), (7, 640), (8, 8072), (9, 143488)] {
+        let n = 2 * k - 1 + k / 2;
+        let shape: Vec<_> = (0..k).rev().collect();
+        let outer: Vec<_> = shape
+            .iter()
+            .enumerate()
+            .map(|(i, x)| x + (k - 1) / 2 + usize::from(k.is_multiple_of(2) && i < k / 2))
+            .collect();
+        let u = grassmannian(n, &shape);
+        let w = grassmannian(n, &outer);
+        assert_eq!(coefficient(&u, &u, &w).unwrap(), expected.into());
+    }
+}

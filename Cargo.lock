@@ -38,7 +38,7 @@ dependencies = [
 
 [[package]]
 name = "schubert-kernels"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "num-bigint",
 ]
