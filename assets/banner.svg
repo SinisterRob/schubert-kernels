@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="title desc">
+  <title id="title">schubert-kernels</title>
+  <desc id="desc">Exact type A Schubert coefficients in Rust. The permutation 243561 is shown by six crossing strands.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#0b1d2c"/><stop offset="1" stop-color="#112e40"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.1" fill="#355268"/></pattern>
+  </defs>
+  <rect width="1280" height="240" fill="url(#bg)" rx="14"/>
+  <rect width="504" height="240" x="768" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#f7f2e5">
+    <text x="54" y="64" font-size="16" font-weight="bold" letter-spacing="4" fill="#69e3c6">ALGEBRA  /  TYPE A</text>
+    <text x="50" y="139" font-size="70" font-weight="bold" letter-spacing="-3">schubert-kernels</text>
+    <text x="55" y="190" font-size="24" fill="#c3d7e1">Exact Schubert coefficients in Rust</text>
+  </g>
+  <g stroke-width="5" stroke-linecap="round" fill="none">
+    <path stroke="#77dbca" d="M822 40H850"/>
+    <path stroke="#77dbca" d="M822 72H850"/>
+    <path stroke="#77dbca" d="M822 104H850"/>
+    <path stroke="#77dbca" d="M822 136H850"/>
+    <path stroke="#77dbca" d="M822 168H850"/>
+    <path stroke="#ffb279" d="M822 200H850"/>
+    <path stroke="#77dbca" d="M850 40h54"/>
+    <path stroke="#77dbca" d="M850 72h54"/>
+    <path stroke="#77dbca" d="M850 104h54"/>
+    <path stroke="#77dbca" d="M850 136h54"/>
+    <path stroke="#77dbca" d="M850 168l54 32"/>
+    <path stroke="#102c3e" stroke-width="12" d="M859 194.67l36 -21.34"/><path stroke="#ffb279" d="M850 200l54 -32"/>
+    <path stroke="#77dbca" d="M904 40h54"/>
+    <path stroke="#77dbca" d="M904 72h54"/>
+    <path stroke="#77dbca" d="M904 104h54"/>
+    <path stroke="#77dbca" d="M904 200h54"/>
+    <path stroke="#77dbca" d="M904 136l54 32"/>
+    <path stroke="#102c3e" stroke-width="12" d="M913 162.67l36 -21.34"/><path stroke="#ffb279" d="M904 168l54 -32"/>
+    <path stroke="#77dbca" d="M958 40h54"/>
+    <path stroke="#77dbca" d="M958 72h54"/>
+    <path stroke="#77dbca" d="M958 168h54"/>
+    <path stroke="#77dbca" d="M958 200h54"/>
+    <path stroke="#77dbca" d="M958 104l54 32"/>
+    <path stroke="#102c3e" stroke-width="12" d="M967 130.67l36 -21.34"/><path stroke="#ffb279" d="M958 136l54 -32"/>
+    <path stroke="#77dbca" d="M1012 40h54"/>
+    <path stroke="#77dbca" d="M1012 136h54"/>
+    <path stroke="#77dbca" d="M1012 168h54"/>
+    <path stroke="#77dbca" d="M1012 200h54"/>
+    <path stroke="#77dbca" d="M1012 72l54 32"/>
+    <path stroke="#102c3e" stroke-width="12" d="M1021 98.67l36 -21.34"/><path stroke="#ffb279" d="M1012 104l54 -32"/>
+    <path stroke="#77dbca" d="M1066 104h54"/>
+    <path stroke="#77dbca" d="M1066 136h54"/>
+    <path stroke="#77dbca" d="M1066 168h54"/>
+    <path stroke="#77dbca" d="M1066 200h54"/>
+    <path stroke="#77dbca" d="M1066 40l54 32"/>
+    <path stroke="#102c3e" stroke-width="12" d="M1075 66.67l36 -21.34"/><path stroke="#ffb279" d="M1066 72l54 -32"/>
+    <path stroke="#ffb279" d="M1120 40h54"/>
+    <path stroke="#77dbca" d="M1120 72h54"/>
+    <path stroke="#77dbca" d="M1120 168h54"/>
+    <path stroke="#77dbca" d="M1120 200h54"/>
+    <path stroke="#77dbca" d="M1120 104l54 32"/>
+    <path stroke="#102c3e" stroke-width="12" d="M1129 130.67l36 -21.34"/><path stroke="#77dbca" d="M1120 136l54 -32"/>
+  </g>
+</svg>
