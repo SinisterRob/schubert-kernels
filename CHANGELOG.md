@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.6 — 2026-12-18
+
+- Add a standalone Lean 4 package for parity, placement rank, coefficient
+  compression, Grassmannian transfer, tableau bounds and incidence geometry.
+- Audit theorem dependencies in CI and compare all 36 single-box transitions
+  for the four-line example across Lean and Rust.
+- Prune tableau searches using remaining letter counts and store only the
+  overlapping row segment. Add a repeatable comparison with LRCalc 2.1.
+- Keep the Rust API unchanged. See [verification scope](docs/VERIFICATION.md)
+  for proof hypotheses and remaining gaps.
+
 ## 0.1.5 — 2026-12-18
 
 - Count Littlewood–Richardson tableaux for eligible Grassmannian triples.

@@ -23,6 +23,10 @@ It requires no numerical runtime or external databases. Use the default
 method for a single coefficient, or check the result independently using
 binary placement rank.
 
+The [Lean 4 package](docs/VERIFICATION.md) verifies the placement rank
+identity, compressed rank certificates and tableau pruning bounds. The
+Rust API works without Lean.
+
 ## Installation
 
 Requires Rust 1.97 or later. Install the CLI from a checkout.
@@ -37,7 +41,7 @@ To use the library in another Rust project, add the tagged Git dependency.
 
 ```toml
 [dependencies]
-schubert-kernels = { git = "https://github.com/SinisterRob/schubert-kernels.git", tag = "v0.1.5" }
+schubert-kernels = { git = "https://github.com/SinisterRob/schubert-kernels.git", tag = "v0.1.6" }
 ```
 
 ## Getting Started
@@ -100,23 +104,35 @@ schubert-kernels --limit 100000 2,1,3,4,5,6,7,8,9,10 1,2,3,4,5,6,7,8,9,10 2,1,3,
 
 ## Benchmarks
 
-On one Intel Core i9-14900K thread, automatic mode computed **395,816
-coefficients per second** over seven seconds of repeated degree-ten queries.
-The chart compares the two releases on the same hardware.
+On the ten-row staircase, the Rust kernel returned **5,002,696** in
+**2.91 ms**. LRCalc 2.1 took **270 ms** through its C API. LRCalc was
+faster for the three smallest inputs. Rust was faster for the three
+largest. Each timing is a median over seven single-threaded windows on
+an Intel Core i9-14900K.
+
+<p align="center">
+  <img src="assets/staircases.svg" alt="Littlewood–Richardson coefficient timings for six staircases. Rust pulls ahead at eight rows in this sweep." width="100%" />
+</p>
+
+[Protocol and comparison](docs/BENCHMARKS.md) ·
+[Raw samples](docs/staircases.tsv) · [Run the comparison](scripts/compare/run.sh)
+
+<details>
+<summary>Earlier releases and benchmark commands</summary>
+
+On the same CPU, v0.1.5 computed 395,816 coefficients per second over
+seven seconds of repeated degree-ten queries in automatic mode.
 
 <p align="center">
   <img src="assets/benchmarks.svg" alt="Median latency for v0.1.5 and v0.1.0. The 352-query batch improved by 1.43× in automatic mode and 2.37× in placement mode." width="100%" />
 </p>
-
-### A six-second calculation in 1.34 ms
 
 For a degree-72 example in $S_{21}$, both methods return **143,488**.
 The Littlewood–Richardson calculation took **1.337 ms** and the general
 recurrence took **6.198 s** (medians of three calls in v0.1.5).
 The 4,636× speedup is specific to this common-descent example.
 
-<details>
-<summary>Reproduce the timings</summary>
+Run from the v0.1.5 checkout to reproduce the historical timings.
 
 ```sh
 cargo bench --locked --bench coefficients
@@ -130,10 +146,18 @@ allow the recurrence to finish.
 
 </details>
 
-[Inputs, timings and benchmark protocol](docs/BENCHMARKS.md) ·
-[Raw medians in nanoseconds](docs/timings.tsv)
+## Formal Verification
 
-## Verification and Limits
+Run `cargo run --release --locked --example four_lines` to compute the
+number of lines meeting four general lines in projective three-space.
+The example produces a six-by-six transition table and a final count of
+**2**. CI compares every entry with a Lean computation using the Pieri rule.
+
+[Proofs, hypotheses and local instructions](docs/VERIFICATION.md) cover
+the seven modules, the axiom audit and the boundary between verified
+mathematics and tested Rust code. End-to-end Rust correctness remains open.
+
+## Tests and Limits
 
 All three modes are tested against **66,995 reference values**, including
 zeros, unequal inputs, and coefficients 2, 3 and 4. [Sources and fixture
@@ -158,9 +182,8 @@ cargo doc --no-deps --open
 
 ## API Stability
 
-Version 0.1.5 adds ordered batches and automatic tableau counting.
-The library exposes the function,
-solver settings, methods, report and errors through `schubert_kernels::prelude`.
+Version 0.1.6 preserves the Rust API from 0.1.5. The function, solver settings,
+methods, report and errors are available through `schubert_kernels::prelude`.
 See the [changelog](CHANGELOG.md) for versioned changes.
 
 ## License

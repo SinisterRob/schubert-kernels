@@ -6,7 +6,51 @@ use one thread. Timers cover the Rust API, including validation and
 temporary storage. They exclude compilation, parsing and construction of
 inputs. Results vary with compiler settings, machine load and CPU frequency.
 
-## One degree-72 coefficient in $S_{21}$
+## Direct C comparison in v0.1.6
+
+![One coefficient at each staircase size](../assets/staircases.svg)
+
+The [comparison script](../scripts/compare/run.sh) builds two independent
+programs. One calls the installed LRCalc 2.1 C library (package 2.1-8)
+through `schur_lrcoef`. The other calls `schubert_kernels::coefficient` in
+Rust. C receives prepared partitions and returns a signed 64-bit integer.
+Rust receives prepared permutations and includes validation, automatic
+method selection and arbitrary-precision output. Both programs check
+the result of each call against an untimed first result. The driver also
+checks agreement between programs. Neither uses Python inside the timer.
+
+| Rows | Coefficient | LRCalc C | Rust v0.1.6 | C time / Rust time |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 16 | 232.8 ns | 1.434 µs | 0.16× |
+| 6 | 76 | 844.2 ns | 4.510 µs | 0.19× |
+| 7 | 640 | 9.416 µs | 21.591 µs | 0.44× |
+| 8 | 8,072 | 124.382 µs | 89.875 µs | 1.38× |
+| 9 | 143,488 | 6.448 ms | 0.628 ms | 10.26× |
+| 10 | 5,002,696 | 269.941 ms | 2.908 ms | 92.82× |
+
+For each height $k$, square the staircase $(k-1,k-2,\ldots,0)$.
+Add $\lfloor(k-1)/2\rfloor$ to each part to get the target. For even
+$k$ add another box in each of the first $k/2$ rows. These are six
+related examples. Runtime depends on shape and on how many prefixes
+can share a state. The crossover at eight rows applies to this sweep.
+
+Each entry is the median of seven mean latencies. Each window runs for
+at least one second and finishes its last call. Clock reads and equality
+checks occur inside each loop. The execution order alternates with height.
+[Raw samples](staircases.tsv) include elapsed seconds and completed calls.
+The ten-row C case has four completed calls per window.
+
+Run `bash scripts/compare/run.sh` from the repository root on Linux with
+the LRCalc headers and library, a C compiler, Python 3 and Rust installed.
+The recorded Rust library build used `-C target-cpu=native`. To regenerate
+both SVGs from their checked-in measurements run `python3 scripts/chart.py`.
+
+## Historical v0.1.5 measurements
+
+Use the v0.1.5 tag for the remaining results. The tableau implementation
+changed in v0.1.6.
+
+### One degree-72 coefficient in $S_{21}$
 
 The [staircase example](../examples/staircase.rs) squares the class for
 $\lambda=(8,7,6,5,4,3,2,1,0)$ and asks for the coefficient of
@@ -37,7 +81,7 @@ cargo run --release --locked --example staircase -- --compare --sustained
 Omit `--compare` to skip the three slow calls. Omit `--sustained` to
 skip the seven-second window.
 
-## Seven-second throughput on 352 inputs
+### Seven-second throughput on 352 inputs
 
 The [sustained driver](../examples/sustained.rs) checks the 352 expected
 answers in [degree-ten.txt](../tests/data/degree-ten.txt) before each timed
@@ -62,7 +106,7 @@ cargo run --release --locked --example sustained
 For the v0.1.0 baseline, copy only `examples/sustained.rs` from v0.1.5
 into a clean checkout of that tag and run the same command.
 
-## Steady-state latency
+### Steady-state latency
 
 ![Median times in v0.1.5 and v0.1.0](../assets/benchmarks.svg)
 

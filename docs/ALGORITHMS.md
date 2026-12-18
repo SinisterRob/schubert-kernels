@@ -35,6 +35,21 @@ rows therefore have the same completions. Add their multiplicities and
 discard earlier rows. The grading ensures that the final counts exhaust
 the content. Summing the final multiplicities gives the coefficient.
 
+Only the part of the preceding row directly above the new row can affect
+vertical constraints. Store those letters and the content counts together
+in a fixed-size byte array. Exchanging the factors leaves at most 48 boxes
+to fill, so 96 bytes suffice for all supported shapes. Common keys fit
+in 16 bytes. Multiplicities still use arbitrary precision.
+
+For a candidate letter $x$ at column $j$, count the remaining letters
+strictly greater than $x$. Each must fit in a lower row because the
+current row can only continue with letters at most $x$. Conversely,
+each lower box in column $j$ or farther right requires a larger letter
+by column strictness and row monotonicity. Precompute these two bounds
+for every position and reject candidates outside them. The upper bound
+also lets the search stop as the candidate decreases. See the
+[Lean proof](../lean/Schubert/Tableaux.lean).
+
 Automatic mode tries this calculation for target degrees 12 through 96
 after block and family reductions. This threshold is a dispatch choice.
 The recurrence remains available as an independent check.
@@ -45,7 +60,6 @@ A contributing input lies below the target in Bruhat order. Its sorted
 prefixes are componentwise bounded by the corresponding sorted target
 prefixes. The recurrence checks the weaker sum inequality in a single
 pass and prunes the branch if either input violates it.
-
 
 Take a right descent $i$ of $w$ and set $x=ws_i$. Apply the product
 rule for the divided difference in positions $i,i+1$.

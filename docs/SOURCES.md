@@ -17,8 +17,9 @@
   Definitions 1.1–1.2, Theorems 1.3 and 1.6, and Section 3.
   Interval placements, binary rank and the exterior pairing.
 
-The Rust implementation is independent. It does not bundle a paper,
-an upstream formalization or a proof assistant. See [Algorithms](ALGORITHMS.md)
+The Rust implementation is independent. The [Lean package](VERIFICATION.md)
+contains separate proofs of selected mathematical statements. It imports
+Mathlib and does not vendor an upstream formalization or proof assistant. See [Algorithms](ALGORITHMS.md)
 for the derivations implemented here. The tests are computational evidence.
 They do not establish a general runtime bound.
 
@@ -40,3 +41,12 @@ They were generated with a sparse target recurrence and checked independently
 by triangular inversion of equivariant restrictions with the simple roots
 specialized to one. The files contain inputs and outputs only. The three
 Rust modes run against the same fixtures without reading them in production.
+
+## Comparison software
+
+Anders Buch’s [LRCalc 2.1](https://sites.math.rutgers.edu/~asbuch/lrcalc/)
+provides the external C baseline. Its shape reductions and constraints on
+the remaining content motivated our investigation of early pruning.
+The Rust solver applies bounds inside its own weighted dynamic program.
+The optional benchmark client links against a separately installed LRCalc.
+The kernel has no LRCalc dependency.

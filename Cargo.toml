@@ -9,7 +9,12 @@ license = "MIT OR Apache-2.0"
 keywords = ["schubert", "combinatorics", "permutations", "algebra", "rank"]
 categories = ["mathematics", "science"]
 readme = "README.md"
-include = ["src/**", "tests/**", "examples/**", "benches/**", "docs/**", "README.md", "assets/*.svg", "scripts/chart.py", "LICENSE-*", "CHANGELOG.md"]
+include = [
+    "/src/**", "/tests/**", "/examples/**", "/benches/**", "/docs/**",
+    "/README.md", "/assets/*.svg", "/scripts/chart.py", "/scripts/compare/*",
+    "/lean/*.lean", "/lean/Schubert/*.lean", "/lean/lean-toolchain",
+    "/lean/lakefile.toml", "/lean/lake-manifest.json", "/LICENSE-*", "/CHANGELOG.md",
+]
 
 [dependencies]
 num-bigint = "0.4.6"

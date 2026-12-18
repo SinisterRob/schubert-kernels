@@ -83,7 +83,14 @@ fn common_descent_agrees_with_recurrence() {
 #[test]
 fn staircase_sweep() {
     // Cross-checked with LRCalc 2.1. Even heights use two row widths.
-    for (k, expected) in [(5usize, 16u32), (6, 76), (7, 640), (8, 8072), (9, 143488)] {
+    for (k, expected) in [
+        (5usize, 16u32),
+        (6, 76),
+        (7, 640),
+        (8, 8072),
+        (9, 143488),
+        (10, 5002696),
+    ] {
         let n = 2 * k - 1 + k / 2;
         let shape: Vec<_> = (0..k).rev().collect();
         let outer: Vec<_> = shape
