@@ -1,6 +1,6 @@
 [package]
 name = "schubert-kernels"
-version = "0.1.6"
+version = "0.1.7"
 edition = "2024"
 rust-version = "1.97"
 description = "Exact type A Schubert structure constants by divided differences and binary placement rank"

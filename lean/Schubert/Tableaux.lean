@@ -68,4 +68,48 @@ theorem total_merge (ways : Key → ℕ) (xs : List (Key × ℕ)) :
     obtain ⟨k,n⟩ := pair
     rw [List.foldr_cons, total_add, ih, total]
 
+/-- Counts after reading all letters at least t in a descending row.
+Each letter has a single run, so the critical prefix for i and i+1
+occurs just after completing i+1 and before touching i. -/
+def atCut (before after : ℕ → ℕ) (t i : ℕ) : ℕ :=
+  if t ≤ i then after i else before i
+
+/-- The critical prefixes exactly characterize lattice inequalities at
+all letter boundaries, including the end of the row. -/
+theorem row_cut_iff (before after : ℕ → ℕ) (grows : ∀ i, before i ≤ after i) :
+    (∀ t i, atCut before after t (i+1) ≤ atCut before after t i) ↔
+      ∀ i, after (i+1) ≤ before i := by
+  constructor
+  · intro h i
+    simpa [atCut, Nat.not_succ_le_self] using h (i+1) i
+  · intro h t i
+    exact le_trans (show atCut before after t (i+1) ≤ after (i+1) by
+      unfold atCut
+      split
+      · exact le_rfl
+      · exact grows _) ((h i).trans (by
+        unfold atCut
+        split
+        · exact grows _
+        · exact le_rfl))
+
+/-- Inside a run, the count of i+1 is at most its final count, and
+the count of i is at least its initial count. -/
+theorem within_row (before current after : ℕ → ℕ)
+    (lo : ∀ i, before i ≤ current i) (hi : ∀ i, current i ≤ after i)
+    (bound : ∀ i, after (i+1) ≤ before i) (i : ℕ) :
+    current (i+1) ≤ current i :=
+  (hi _).trans ((bound i).trans (lo i))
+
+/-- With h more nonempty rows to read, the current count of i must
+already cover the final demand for i+h. -/
+theorem remaining_rows (counts : ℕ → ℕ → ℕ) (h : ℕ)
+    (step : ∀ r < h, ∀ i, counts (r+1) (i+1) ≤ counts r i) (i : ℕ) :
+    counts h (i+h) ≤ counts 0 i := by
+  induction h with
+  | zero => exact le_rfl
+  | succ h ih =>
+    exact (step h (Nat.lt_succ_self h) (i+h)).trans
+      (ih fun r hr => step r (Nat.lt_succ_of_lt hr))
+
 end Schubert.Tableaux

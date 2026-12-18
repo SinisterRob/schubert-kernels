@@ -279,6 +279,12 @@ impl Kernel {
                 "unrecognized component exceeds 128 letters",
             ));
         }
+        if self.method == Method::Auto
+            && let Some(value) = tableaux::try_solve(u, v, w, run)?
+        {
+            run.report.shortcuts += 1;
+            return Ok(value);
+        }
         let degree = |p: &[usize]| {
             p.iter()
                 .enumerate()
@@ -288,13 +294,6 @@ impl Kernel {
         let (a, b, c) = (degree(u), degree(v), degree(w));
         if a + b != c {
             return Ok(BigUint::default());
-        }
-        if self.method == Method::Auto
-            && (12..=96).contains(&c)
-            && let Some(value) = tableaux::try_solve(u, v, w, run)?
-        {
-            run.report.shortcuts += 1;
-            return Ok(value);
         }
         match self.method {
             Method::Placement => placement::rank(u, v, w, c, run),

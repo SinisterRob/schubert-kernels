@@ -103,3 +103,39 @@ fn staircase_sweep() {
         assert_eq!(coefficient(&u, &u, &w).unwrap(), expected.into());
     }
 }
+
+#[test]
+fn branchy_small_shape_restarts_with_shared_budget() {
+    // Both this and the eight-row staircase have 28 boxes to fill.
+    // LRCalc gives 77,936 here, enough to exhaust the enumeration probe.
+    let u = grassmannian(21, &[8, 7, 6, 5, 4, 3, 2, 1, 0]);
+    let v = grassmannian(21, &[7, 6, 5, 4, 3, 2, 1, 0, 0]);
+    let w = grassmannian(21, &[12, 10, 9, 8, 7, 6, 5, 4, 3]);
+    let k = Kernel::new();
+    let report = k.solve(&u, &v, &w).unwrap();
+    assert_eq!(report.value, 77936u32.into());
+    assert!(report.work > 16_384);
+    assert_eq!(
+        k.work_limit(16_384).solve(&u, &v, &w),
+        Err(Error::WorkLimit)
+    );
+    assert_eq!(
+        k.work_limit(report.work - 1).solve(&u, &v, &w),
+        Err(Error::WorkLimit)
+    );
+    assert_eq!(k.work_limit(report.work).solve(&v, &u, &w).unwrap(), report);
+}
+
+#[test]
+fn final_row_and_multiple_predecessors() {
+    // The last row is forced, but several choices can lead to it.
+    let u = [1, 3, 5, 2, 4, 6, 7, 8];
+    let v = [3, 5, 7, 1, 2, 4, 6, 8];
+    let w = [4, 6, 8, 1, 2, 3, 5, 7];
+    assert_eq!(coefficient(&u, &v, &w).unwrap(), 2u32.into());
+    let a = grassmannian(8, &[3, 0]);
+    let b = grassmannian(8, &[2, 1]);
+    let c = grassmannian(8, &[6, 0]);
+    assert_eq!(coefficient(&a, &a, &c).unwrap(), 1u32.into());
+    assert_eq!(coefficient(&a, &b, &c).unwrap(), 0u32.into());
+}
