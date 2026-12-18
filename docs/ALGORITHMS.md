@@ -13,7 +13,39 @@ the same cut by the subword criterion. The two sets of generators
 commute and the coefficient factors. We apply this at each cut, reindex
 locally and reuse equal blocks up to input exchange.
 
+## Common descent and Littlewood–Richardson tableaux
+
+For a permutation $p$ with a single descent at $k$, its Schubert polynomial
+is the Schur polynomial in the first $k$ variables with shape
+$\lambda(p)=(p_k-k,\ldots,p_1-1)$. When all three descents agree, the
+[Littlewood–Richardson rule](SOURCES.md) counts tableaux of skew shape
+$\lambda(w)/\lambda(u)$ and content $\lambda(v)$. Exchange the factors
+to minimize the number of boxes to fill. A shape outside the target
+gives zero.
+
+Read the rows from top to bottom and each row from right to left.
+Entries weakly decrease along this reading direction and must exceed
+the entry immediately above, when present. At every prefix, the count
+of each letter must be at least the count of the next letter.
+
+At a row boundary, the previous row determines every vertical constraint
+for the next row. The letter counts determine the remaining demand and
+all prefix inequalities. Two prefixes with identical counts and previous
+rows therefore have the same completions. Add their multiplicities and
+discard earlier rows. The grading ensures that the final counts exhaust
+the content. Summing the final multiplicities gives the coefficient.
+
+Automatic mode tries this calculation for target degrees 12 through 96
+after block and family reductions. This threshold is a dispatch choice.
+The recurrence remains available as an independent check.
+
 ## Divided differences
+
+A contributing input lies below the target in Bruhat order. Its sorted
+prefixes are componentwise bounded by the corresponding sorted target
+prefixes. The recurrence checks the weaker sum inequality in a single
+pass and prunes the branch if either input violates it.
+
 
 Take a right descent $i$ of $w$ and set $x=ws_i$. Apply the product
 rule for the divided difference in positions $i,i+1$.
@@ -132,12 +164,14 @@ shared short inversion occurs. The target stays connected in both cases.
 ## Limits
 
 - The default work allowance is shared across blocks. Recurrence calls,
-  forced descent steps, diagram visits, candidate insertions, cofactor
+  forced descent steps, tableau visits, diagram visits, candidate insertions, cofactor
   steps and certain basis operations consume work. The counter measures
   search operations. It does not bound elapsed time or bytes.
 - General components have at most 128 letters. The recurrence limits
   target degree to 96 after duality and caches at most 50,000 states.
   Reaching the cache cap stops insertions and preserves the result.
+- Each tableau layer may contain up to 50,000 distinct states. Only the
+  current and next layers are needed. Exceeding the cap returns a capacity error.
 - Placement components have degree at most 32. The query may emit at
   most 4,096 intermediate diagrams. Each product list is limited to
   4,096 distinct entries, with at most 100,000 edges per transition layer.

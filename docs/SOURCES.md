@@ -2,6 +2,9 @@
 
 ## Mathematics
 
+- Sami Assaf, Nantel Bergeron and Frank Sottile,
+  [Multiplying Schubert polynomials by Schur polynomials](https://www.mathsoc.jp/meeting/msjsi12/file/Assaf.pdf#page=1).
+  Grassmannian permutations, Schur polynomials and the Littlewood–Richardson rule.
 - Sara Billey, William Jockusch and Richard Stanley,
   [Some Combinatorial Properties of Schubert Polynomials](https://sites.math.washington.edu/~billey/papers/bjs.pdf).
   Divided differences and permutation conventions.

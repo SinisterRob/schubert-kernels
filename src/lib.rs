@@ -15,13 +15,14 @@ mod family;
 mod placement;
 mod recurrence;
 mod span;
+mod tableaux;
 
 pub use num_bigint::BigUint;
 use std::{collections::HashMap, fmt};
 
 /// Common imports for coefficient queries.
 pub mod prelude {
-    pub use crate::{BigUint, Error, Kernel, Method, Report, coefficient};
+    pub use crate::{BigUint, Error, Kernel, Method, Report, Triple, coefficient};
 }
 
 /// A calculation never returns an estimate on failure.
@@ -58,7 +59,7 @@ impl std::error::Error for Error {}
 /// How to evaluate a connected component.
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
 pub enum Method {
-    /// Recognize the binary supplier family, then use divided differences.
+    /// Use recognized families and Grassmannian tableaux before divided differences.
     #[default]
     Auto,
     /// Use the divided-difference recurrence even on a recognized family.
@@ -76,7 +77,7 @@ pub struct Report {
     pub blocks: usize,
     /// Number of repeated components answered from a query-local cache.
     pub reused: usize,
-    /// Components handled by the binary supplier formula.
+    /// Components handled by the binary supplier or tableau method.
     pub shortcuts: usize,
     /// Work charged against the configured limit.
     pub work: usize,
@@ -85,6 +86,9 @@ pub struct Report {
     /// Dependent product coordinates removed by exact polynomial reduction.
     pub dependencies: usize,
 }
+
+/// Borrowed one-line permutations in the order (left, right, target).
+pub type Triple<'a> = (&'a [usize], &'a [usize], &'a [usize]);
 
 /// Immutable solver settings. Every call owns its temporary storage.
 #[derive(Debug, Clone, Copy)]
@@ -135,6 +139,33 @@ impl Kernel {
         self
     }
 
+    /// Evaluate an ordered batch. Equal queries and exchanged factors reuse
+    /// a result. Each distinct triple receives a fresh work budget.
+    ///
+    /// ```
+    /// use schubert_kernels::prelude::*;
+    /// let u = [1,3,2,5,6,4];
+    /// let w = [2,4,3,5,6,1];
+    /// let values = Kernel::new().batch(&[(&u,&u,&w), (&u,&u,&u)])?;
+    /// assert_eq!(values, vec![BigUint::from(2u32), BigUint::from(0u32)]);
+    /// # Ok::<(), Error>(())
+    /// ```
+    pub fn batch(&self, queries: &[Triple<'_>]) -> Result<Vec<BigUint>, Error> {
+        let mut cache = HashMap::new();
+        let mut values: Vec<BigUint> = Vec::with_capacity(queries.len());
+        for &(u, v, w) in queries {
+            let key = if u <= v { (u, v, w) } else { (v, u, w) };
+            let idx = *cache.entry(key).or_insert(values.len());
+            let x = if idx < values.len() {
+                values[idx].clone()
+            } else {
+                self.solve(u, v, w)?.value
+            };
+            values.push(x);
+        }
+        Ok(values)
+    }
+
     /// Evaluate one triple and return diagnostics. Input positions and values start at 1.
     ///
     /// ```
@@ -151,7 +182,14 @@ impl Kernel {
         if n == 0 || u.len() != n || v.len() != n {
             return Err(Error::SizeMismatch);
         }
-        let mut seen = vec![false; n + 1];
+        let mut local = [false; 129];
+        let mut storage;
+        let seen = if n <= 128 {
+            &mut local[..=n]
+        } else {
+            storage = vec![false; n + 1];
+            &mut storage[..]
+        };
         for (name, p) in [("u", u), ("v", v), ("w", w)] {
             seen.fill(false);
             for (pos, &x) in p.iter().enumerate() {
@@ -175,6 +213,11 @@ impl Kernel {
             let end = idx + 1;
             if high != end {
                 continue;
+            }
+            if start == 0 && end == n && n > 1 {
+                run.report.blocks = 1;
+                run.report.value = self.component(u, v, w, &mut run)?;
+                return Ok(run.report);
             }
             if u[start..end]
                 .iter()
@@ -245,6 +288,13 @@ impl Kernel {
         let (a, b, c) = (degree(u), degree(v), degree(w));
         if a + b != c {
             return Ok(BigUint::default());
+        }
+        if self.method == Method::Auto
+            && (12..=96).contains(&c)
+            && let Some(value) = tableaux::try_solve(u, v, w, run)?
+        {
+            run.report.shortcuts += 1;
+            return Ok(value);
         }
         match self.method {
             Method::Placement => placement::rank(u, v, w, c, run),

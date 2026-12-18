@@ -1,0 +1,14 @@
+Workload	v0.1.0	v0.1.5
+S₆ · coefficient 2 · Auto	85	61
+S₉ · coefficient 4 · Auto	100	66
+S₇ · coefficient 3 · Auto	4233	2200
+352 queries · Auto	1246937	874164
+S₆ · coefficient 2 · Recurrence	754	549
+S₉ · coefficient 4 · Recurrence	3485	2401
+S₇ · coefficient 3 · Recurrence	4171	2190
+352 queries · Recurrence	1246760	865500
+S₆ · coefficient 2 · Placement	3086	1747
+S₉ · coefficient 4 · Placement	8885	4307
+S₇ · coefficient 3 · Placement	173714	64111
+352 queries · Placement	33170540	14024640
+S₃₀₀₃ · 2¹⁰⁰⁰ · Auto	14845	11498

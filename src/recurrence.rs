@@ -80,7 +80,16 @@ impl<const N: usize> Search<'_, N> {
             }
             let mut common = None;
             let mut forced = None;
+            // Bruhat containment implies dominance of each sorted prefix.
+            // A larger prefix sum witnesses a violation immediately.
+            let (mut left, mut right, mut target) = (0u16, 0u16, 0u16);
             for i in 0..self.n - 1 {
+                left += u16::from(u[i]);
+                right += u16::from(v[i]);
+                target += u16::from(w[i]);
+                if left > target || right > target {
+                    return Ok(BigUint::default());
+                }
                 if w[i] < w[i + 1] {
                     continue;
                 }

@@ -1,6 +1,6 @@
 [package]
 name = "schubert-kernels"
-version = "0.1.0"
+version = "0.1.5"
 edition = "2024"
 rust-version = "1.97"
 description = "Exact type A Schubert structure constants by divided differences and binary placement rank"
@@ -9,7 +9,7 @@ license = "MIT OR Apache-2.0"
 keywords = ["schubert", "combinatorics", "permutations", "algebra", "rank"]
 categories = ["mathematics", "science"]
 readme = "README.md"
-include = ["src/**", "tests/**", "examples/**", "benches/**", "docs/**", "README.md", "assets/banner.svg", "LICENSE-*", "CHANGELOG.md"]
+include = ["src/**", "tests/**", "examples/**", "benches/**", "docs/**", "README.md", "assets/*.svg", "scripts/chart.py", "LICENSE-*", "CHANGELOG.md"]
 
 [dependencies]
 num-bigint = "0.4.6"

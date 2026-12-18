@@ -123,3 +123,26 @@ fn boundary_collision_halves_the_rank() {
         }
     }
 }
+
+#[test]
+fn batch_keeps_order_and_checks_invalid_rows() {
+    let u = [2, 1, 5, 4, 3, 7, 6];
+    let v = [1, 3, 5, 4, 2, 7, 6];
+    let w = [3, 4, 6, 5, 1, 7, 2];
+    let kernel = Kernel::new();
+    assert_eq!(
+        kernel
+            .batch(&[(&u, &v, &w), (&u, &u, &u), (&v, &u, &w), (&u, &v, &w)])
+            .unwrap(),
+        [3u32, 0, 3, 3].map(BigUint::from)
+    );
+    assert!(kernel.batch(&[]).unwrap().is_empty());
+    assert_eq!(
+        kernel.batch(&[(&u, &v, &w), (&u, &v, &[])]),
+        Err(Error::SizeMismatch)
+    );
+    assert_eq!(
+        kernel.work_limit(0).batch(&[(&u, &v, &w)]),
+        Err(Error::WorkLimit)
+    );
+}

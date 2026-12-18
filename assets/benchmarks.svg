@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 699" width="920" height="699" role="img" aria-labelledby="title desc">
+<title id="title">Steady-State Kernel Latency</title>
+<desc id="desc">Time per input or batch. Each pair of bars uses a separate linear scale. Orange shows v0.1.5, blue shows v0.1.0.</desc>
+<style>text{font-family:"Segoe UI",Helvetica,Arial,sans-serif;fill:#e6edf3;font-size:13px}.note{fill:#a6b1bf;font-size:12px}.head{fill:#98a5b5;font-size:10px;letter-spacing:.8px;font-weight:bold}.num{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px}.new{fill:#ffba72}.old{fill:#80d9ff}.ratio{font-size:13px;font-weight:bold;fill:#ff922f}</style>
+<rect x=".5" y=".5" width="919" height="698" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="26" y="36" style="font-size:17px;font-weight:bold">Steady-State Kernel Latency</text>
+<text class="note" x="26" y="56">Linear scale per benchmark · lower is faster</text>
+<path d="M26 72H894" stroke="#262c36"/>
+<text class="head" x="26" y="91">WORKLOAD</text>
+<text class="head" x="282" y="91">MEDIAN TIME</text>
+<text class="head" x="893" y="91" text-anchor="end">SPEEDUP</text>
+<rect x="735" y="26" width="10" height="10" rx="2" fill="#ff7900"/>
+<text x="752" y="36">v0.1.5</text>
+<rect x="825" y="26" width="10" height="10" rx="2" fill="#38bdf8"/>
+<text x="842" y="36">v0.1.0</text>
+<text x="26" y="126">S₆ · coefficient 2 · Auto</text>
+<rect x="282" y="110" width="303.56" height="8" rx="2" fill="#ff7900"/>
+<text x="593.56" y="118" class="num new">61 ns</text>
+<rect x="282" y="124" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="132" class="num old">85 ns</text>
+<text class="num ratio" x="893" y="126" text-anchor="end">1.39×</text>
+<rect x="18" y="144" width="884" height="40" rx="6" fill="#12181f"/>
+<text x="26" y="169">S₉ · coefficient 4 · Auto</text>
+<rect x="282" y="153" width="279.18" height="8" rx="2" fill="#ff7900"/>
+<text x="569.18" y="161" class="num new">66 ns</text>
+<rect x="282" y="167" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="175" class="num old">100 ns</text>
+<text class="num ratio" x="893" y="169" text-anchor="end">1.52×</text>
+<text x="26" y="212">S₇ · coefficient 3 · Auto</text>
+<rect x="282" y="196" width="219.84" height="8" rx="2" fill="#ff7900"/>
+<text x="509.84" y="204" class="num new">2.2 µs</text>
+<rect x="282" y="210" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="218" class="num old">4.23 µs</text>
+<text class="num ratio" x="893" y="212" text-anchor="end">1.92×</text>
+<rect x="18" y="230" width="884" height="40" rx="6" fill="#12181f"/>
+<text x="26" y="255">352 queries · Auto</text>
+<rect x="282" y="239" width="296.54" height="8" rx="2" fill="#ff7900"/>
+<text x="586.54" y="247" class="num new">874 µs</text>
+<rect x="282" y="253" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="261" class="num old">1.25 ms</text>
+<text class="num ratio" x="893" y="255" text-anchor="end">1.43×</text>
+<text x="26" y="298">S₆ · coefficient 2 · Recurrence</text>
+<rect x="282" y="282" width="307.99" height="8" rx="2" fill="#ff7900"/>
+<text x="597.99" y="290" class="num new">549 ns</text>
+<rect x="282" y="296" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="304" class="num old">754 ns</text>
+<text class="num ratio" x="893" y="298" text-anchor="end">1.37×</text>
+<rect x="18" y="316" width="884" height="40" rx="6" fill="#12181f"/>
+<text x="26" y="341">S₉ · coefficient 4 · Recurrence</text>
+<rect x="282" y="325" width="291.43" height="8" rx="2" fill="#ff7900"/>
+<text x="581.43" y="333" class="num new">2.4 µs</text>
+<rect x="282" y="339" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="347" class="num old">3.48 µs</text>
+<text class="num ratio" x="893" y="341" text-anchor="end">1.45×</text>
+<text x="26" y="384">S₇ · coefficient 3 · Recurrence</text>
+<rect x="282" y="368" width="222.10" height="8" rx="2" fill="#ff7900"/>
+<text x="512.10" y="376" class="num new">2.19 µs</text>
+<rect x="282" y="382" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="390" class="num old">4.17 µs</text>
+<text class="num ratio" x="893" y="384" text-anchor="end">1.90×</text>
+<rect x="18" y="402" width="884" height="40" rx="6" fill="#12181f"/>
+<text x="26" y="427">352 queries · Recurrence</text>
+<rect x="282" y="411" width="293.65" height="8" rx="2" fill="#ff7900"/>
+<text x="583.65" y="419" class="num new">866 µs</text>
+<rect x="282" y="425" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="433" class="num old">1.25 ms</text>
+<text class="num ratio" x="893" y="427" text-anchor="end">1.44×</text>
+<text x="26" y="470">S₆ · coefficient 2 · Placement</text>
+<rect x="282" y="454" width="239.46" height="8" rx="2" fill="#ff7900"/>
+<text x="529.46" y="462" class="num new">1.75 µs</text>
+<rect x="282" y="468" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="476" class="num old">3.09 µs</text>
+<text class="num ratio" x="893" y="470" text-anchor="end">1.77×</text>
+<rect x="18" y="488" width="884" height="40" rx="6" fill="#12181f"/>
+<text x="26" y="513">S₉ · coefficient 4 · Placement</text>
+<rect x="282" y="497" width="205.05" height="8" rx="2" fill="#ff7900"/>
+<text x="495.05" y="505" class="num new">4.31 µs</text>
+<rect x="282" y="511" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="519" class="num old">8.88 µs</text>
+<text class="num ratio" x="893" y="513" text-anchor="end">2.06×</text>
+<text x="26" y="556">S₇ · coefficient 3 · Placement</text>
+<rect x="282" y="540" width="156.11" height="8" rx="2" fill="#ff7900"/>
+<text x="446.11" y="548" class="num new">64.1 µs</text>
+<rect x="282" y="554" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="562" class="num old">174 µs</text>
+<text class="num ratio" x="893" y="556" text-anchor="end">2.71×</text>
+<rect x="18" y="574" width="884" height="40" rx="6" fill="#12181f"/>
+<text x="26" y="599">352 queries · Placement</text>
+<rect x="282" y="583" width="178.85" height="8" rx="2" fill="#ff7900"/>
+<text x="468.85" y="591" class="num new">14 ms</text>
+<rect x="282" y="597" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="605" class="num old">33.2 ms</text>
+<text class="num ratio" x="893" y="599" text-anchor="end">2.37×</text>
+<text x="26" y="642">S₃₀₀₃ · 2¹⁰⁰⁰ · Auto</text>
+<rect x="282" y="626" width="327.63" height="8" rx="2" fill="#ff7900"/>
+<text x="617.63" y="634" class="num new">11.5 µs</text>
+<rect x="282" y="640" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="648" class="num old">14.8 µs</text>
+<text class="num ratio" x="893" y="642" text-anchor="end">1.29×</text>
+<text class="note" x="26" y="684">Intel Core i9-14900K · Rust 1.97.0 · single thread · median of nine samples · 352-query rows time the full batch</text>
+</svg>

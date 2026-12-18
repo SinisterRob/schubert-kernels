@@ -89,13 +89,9 @@ impl Cut<'_> {
         let m = self.diagram.n + 1;
         for (r, (_, bs)) in self.diagram.targets.iter().enumerate() {
             // Reverse both endpoint orders to use the same triangular test on both sides.
-            let indices = self.incoming[r]
-                .iter()
-                .rev()
-                .map(|j| 2 * m + 1 - j)
-                .collect::<Vec<_>>();
-            let labels = bs.iter().rev().map(|b| m - b).collect::<Vec<_>>();
-            if !span::split(&indices, &labels, &mut y) {
+            let indices = span::mask(self.incoming[r].iter().map(|j| 2 * m + 1 - j));
+            let labels = span::mask(bs.iter().map(|b| m - b));
+            if !span::split(indices, labels, &mut y) {
                 return Ok(());
             }
         }
@@ -128,9 +124,9 @@ impl Cut<'_> {
             {
                 return Ok(());
             }
-            let rows = indices.iter().map(|i| 2 * i + tag % 2).collect::<Vec<_>>();
+            let rows = span::mask(indices.iter().map(|i| 2 * i + tag % 2));
             let saved = self.factors.len();
-            if span::split(&rows, chosen, &mut self.factors) {
+            if span::split(rows, span::mask(chosen.iter().copied()), &mut self.factors) {
                 self.visit(k + 1)?;
             }
             self.factors.truncate(saved);

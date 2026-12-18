@@ -3,28 +3,45 @@
 use super::{BigUint, Error, Run};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-#[derive(Clone, Debug, Hash, PartialEq, Eq, PartialOrd, Ord)]
+// A connected component of degree <= 32 has at most 33 letters.
+// Tagged endpoints therefore fit comfortably in 128 bits.
+#[derive(Clone, Copy, Debug, Default, Hash, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) struct Factor {
-    rows: Vec<u16>,
-    labels: Vec<u16>,
+    rows: u128,
+    labels: u128,
 }
 pub(crate) type Product = Vec<Factor>;
 
-/// Append a determinant as the product of its diagonal blocks.
-/// Rows and labels are already sorted. A failed match gives the zero polynomial.
-pub(crate) fn split(rows: &[u16], labels: &[u16], out: &mut Product) -> bool {
-    debug_assert_eq!(rows.len(), labels.len());
-    let mut start = 0;
-    for i in 0..rows.len() {
-        if rows[i] / 2 < labels[i] {
+fn bits(mut mask: u128) -> impl Iterator<Item = u16> {
+    std::iter::from_fn(move || {
+        if mask == 0 {
+            return None;
+        }
+        let x = mask.trailing_zeros() as u16;
+        mask &= mask - 1;
+        Some(x)
+    })
+}
+
+pub(crate) fn mask(values: impl IntoIterator<Item = u16>) -> u128 {
+    values.into_iter().fold(0, |s, x| s | (1u128 << x))
+}
+
+pub(crate) fn split(mut rows: u128, mut labels: u128, out: &mut Product) -> bool {
+    debug_assert_eq!(rows.count_ones(), labels.count_ones());
+    let mut block = Factor::default();
+    while rows != 0 {
+        let endpoint = rows.trailing_zeros() / 2;
+        if endpoint < labels.trailing_zeros() {
             return false;
         }
-        if i + 1 == rows.len() || rows[i] / 2 < labels[i + 1] {
-            out.push(Factor {
-                rows: rows[start..=i].to_vec(),
-                labels: labels[start..=i].to_vec(),
-            });
-            start = i + 1;
+        block.rows |= rows & rows.wrapping_neg();
+        block.labels |= labels & labels.wrapping_neg();
+        rows &= rows - 1;
+        labels &= labels - 1;
+        if endpoint < labels.trailing_zeros() {
+            out.push(block);
+            block = Factor::default();
         }
     }
     true
@@ -88,7 +105,7 @@ fn distinct_leaders(products: &[Product]) -> bool {
     products.iter().all(|p| {
         let mut diagonal: Vec<_> = p
             .iter()
-            .flat_map(|f| f.rows.iter().copied().zip(f.labels.iter().copied()))
+            .flat_map(|f| bits(f.rows).zip(bits(f.labels)))
             .collect();
         diagonal.sort_unstable();
         seen.insert(diagonal)
@@ -143,17 +160,13 @@ impl Layer {
             return Ok(());
         };
         let saved = residue.len();
-        if let Ok(i) = f.rows.binary_search(&row) {
-            // Laplace along this row. Signs are one in the binary field.
-            let mut rows = f.rows.clone();
-            rows.remove(i);
-            for (j, &a) in f.labels.iter().enumerate() {
+        if f.rows & (1u128 << row) != 0 {
+            let rows = f.rows ^ (1u128 << row);
+            for a in bits(f.labels) {
                 if a > row / 2 {
                     break;
                 }
-                let mut cols = f.labels.clone();
-                cols.remove(j);
-                if split(&rows, &cols, residue) {
+                if split(rows, f.labels ^ (1u128 << a), residue) {
                     labels.push(a);
                     self.peel(column, rest, row, residue, labels, run)?;
                     labels.pop();
@@ -161,7 +174,7 @@ impl Layer {
                 residue.truncate(saved);
             }
         } else {
-            residue.push(f.clone());
+            residue.push(*f);
             self.peel(column, rest, row, residue, labels, run)?;
             residue.pop();
         }
@@ -184,8 +197,8 @@ pub(crate) fn coefficients(
     // Remove the least branching row first.
     let mut costs = BTreeMap::new();
     for f in &products[0] {
-        for &r in &f.rows {
-            let count = f.labels.partition_point(|a| *a <= r / 2);
+        for r in bits(f.rows) {
+            let count = (f.labels & ((1u128 << (r / 2 + 1)) - 1)).count_ones() as usize;
             let c = costs.entry(r).or_insert(1usize);
             *c = c.saturating_mul(count);
         }
@@ -250,20 +263,20 @@ mod tests {
         // Every entry of the common 24-by-24 minor is allowed. Expanding
         // that factor alone would enumerate 24! determinant permutations.
         let common = Factor {
-            rows: (25..49).map(|i| 2 * i).collect(),
-            labels: (1..=24).collect(),
+            rows: mask((25..49).map(|i| 2 * i)),
+            labels: mask(1..=24),
         };
         let det = Factor {
-            rows: vec![6, 8],
-            labels: vec![1, 2],
+            rows: mask([6, 8]),
+            labels: mask([1, 2]),
         };
         let single = |row, label| Factor {
-            rows: vec![row],
-            labels: vec![label],
+            rows: mask([row]),
+            labels: mask([label]),
         };
         let products = vec![
-            vec![det, common.clone()],
-            vec![single(6, 1), single(8, 2), common.clone()],
+            vec![det, common],
+            vec![single(6, 1), single(8, 2), common],
             vec![single(6, 2), single(8, 1), common],
         ];
         let mut run = Run {
