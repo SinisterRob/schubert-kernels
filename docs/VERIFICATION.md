@@ -13,7 +13,7 @@ between them includes a finite comparison on $\mathrm{Gr}(2,4)$.
 | [Intervals](../lean/Schubert/Intervals.lean) | `total`, `erase_signs`, `wrong_degree` and `core_value` | Constructs the matrix from interval placements on zero-based permutations, counts each placement once and connects the parity count to the compressed rank |
 | [Cut](../lean/Schubert/Cut.lean) | `stop`, `compress`, `recover` and `binary_family` | Rank bounds and equalities given a factorization, span witnesses or an identity minor, as specified in each theorem |
 | [Grassmannian](../lean/Schubert/Grassmannian.lean) | `transfer` and `grassmannian` | Transfers a supplied Schur expansion to a rectangle under the stated specialization, Giambelli and projection hypotheses |
-| [Tableaux](../lean/Schubert/Tableaux.lean) | `larger_bounds` and `total_merge` | Proves the pruning inequalities for a skew filling and the weighted merge identity when completions depend only on the key |
+| [Tableaux](../lean/Schubert/Tableaux.lean) | `larger_bounds`, `row_cut_iff`, `within_row`, `remaining_rows` and `total_merge` | Verifies bounds on larger letters, prefix inequalities for a descending row, their iteration over the remaining rows and the merge identity when the key determines completions |
 | [FourLines](../lean/Schubert/FourLines.lean) | `eliminate`, `two_lines`, `tangent`, `no_real_line` and `top_count` | Solves the incidence equations in an affine chart and separately computes the four-step Pieri count |
 
 The equality with ordinary Schubert structure constants uses

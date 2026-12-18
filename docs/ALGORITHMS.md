@@ -28,6 +28,29 @@ Entries weakly decrease along this reading direction and must exceed
 the entry immediately above, when present. At every prefix, the count
 of each letter must be at least the count of the next letter.
 
+### Choosing the search
+
+After block and family reductions, automatic mode uses tableaux for
+common-descent triples of target degree at most 96. For these triples,
+shape areas give the degrees directly. The recurrence remains available
+as an independent check.
+
+- With up to 28 boxes to fill, try a depth-first search on fixed arrays.
+  The cells store their vertical neighbors and bounds in reading order.
+  A single nonempty row is determined immediately.
+- After 16,384 search visits, discard any partial count and restart with
+  compressed states. Every visit counts toward the original work budget.
+  If that budget runs out, the query returns an error.
+- Above 28 boxes, start with compressed states. Both thresholds are
+  performance choices. The 28-box examples in the [tests](../tests/tableaux.rs)
+  illustrate why the number of boxes alone cannot predict branching.
+
+The enumeration visits at most 16,384 nodes, each with at most 28
+possible letters. Even a count of one completion per outgoing edge
+fits in a 32-bit integer. The compressed method uses arbitrary precision.
+
+### Merging states
+
 At a row boundary, the previous row determines every vertical constraint
 for the next row. The letter counts determine the remaining demand and
 all prefix inequalities. Two prefixes with identical counts and previous
@@ -39,7 +62,9 @@ Only the part of the preceding row directly above the new row can affect
 vertical constraints. Store those letters and the content counts together
 in a fixed-size byte array. Exchanging the factors leaves at most 48 boxes
 to fill, so 96 bytes suffice for all supported shapes. Common keys fit
-in 16 bytes. Multiplicities still use arbitrary precision.
+in 16 bytes.
+
+### Pruning and the last row
 
 For a candidate letter $x$ at column $j$, count the remaining letters
 strictly greater than $x$. Each must fit in a lower row because the
@@ -50,9 +75,21 @@ for every position and reject candidates outside them. The upper bound
 also lets the search stop as the candidate decreases. See the
 [Lean proof](../lean/Schubert/Tableaux.lean).
 
-Automatic mode tries this calculation for target degrees 12 through 96
-after block and family reductions. This threshold is a dispatch choice.
-The recurrence remains available as an independent check.
+Let $A_i$ and $B_i$ be the counts of letter $i$ immediately before and
+after a row. The hardest prefix inequality for letters $i$ and $i+1$
+occurs after reading every copy of $i+1$ but before reading any $i$.
+Thus the row satisfies the lattice condition exactly when $B_{i+1} \le A_i$ for every $i$.
+Iterating this inequality, if $h$ nonempty rows remain, the current
+count of $i$ must already be at least the final demand for $i+h$.
+Compressed search rejects a prefix if its outstanding deficits exceed
+the available boxes in the current row.
+
+The remaining letters determine a unique sorted last row. Enumeration
+keeps a running sum of the deficits for $h=1$. The vertical constraints
+are already enforced by the lower bound on larger letters. In particular,
+if a box has $j$ boxes below it in the final row at or to its right,
+the $j$ largest remaining letters all exceed that box. No candidate in
+the final row needs to be searched.
 
 ## Divided differences
 

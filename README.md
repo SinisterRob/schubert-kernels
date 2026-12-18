@@ -41,7 +41,7 @@ To use the library in another Rust project, add the tagged Git dependency.
 
 ```toml
 [dependencies]
-schubert-kernels = { git = "https://github.com/SinisterRob/schubert-kernels.git", tag = "v0.1.6" }
+schubert-kernels = { git = "https://github.com/SinisterRob/schubert-kernels.git", tag = "v0.1.7" }
 ```
 
 ## Getting Started
@@ -83,6 +83,8 @@ Coefficient 4 from 4 intermediate diagrams
 
 Automatic mode recognizes the binary supplier family and uses
 Littlewood–Richardson tableaux for eligible Grassmannian triples.
+For up to 28 boxes it tries a bounded depth-first search. Larger or
+highly branching shapes use dynamic programming to merge equal states.
 See [Algorithms](docs/ALGORITHMS.md) for the selection rules.
 
 Each distinct query in a batch gets its own work budget. A batch returns
@@ -104,14 +106,14 @@ schubert-kernels --limit 100000 2,1,3,4,5,6,7,8,9,10 1,2,3,4,5,6,7,8,9,10 2,1,3,
 
 ## Benchmarks
 
-On the ten-row staircase, the Rust kernel returned **5,002,696** in
-**2.91 ms**. LRCalc 2.1 took **270 ms** through its C API. LRCalc was
-faster for the three smallest inputs. Rust was faster for the three
-largest. Each timing is a median over seven single-threaded windows on
-an Intel Core i9-14900K.
+On six staircase inputs the Rust API took **184 ns to 2.45 ms** per
+coefficient. The largest returned **5,002,696** in **2.45 ms**, compared
+with **271.18 ms** through the LRCalc 2.1 C API. The ratios below apply
+to this family on one Intel Core i9-14900K thread. Each bar shows the
+median time per call over seven timed windows.
 
 <p align="center">
-  <img src="assets/staircases.svg" alt="Littlewood–Richardson coefficient timings for six staircases. Rust pulls ahead at eight rows in this sweep." width="100%" />
+  <img src="assets/staircases.svg" alt="Six Littlewood–Richardson staircases. LRCalc C time divided by Rust time ranges from 1.25 times for five rows to 110.76 times for ten." width="100%" />
 </p>
 
 [Protocol and comparison](docs/BENCHMARKS.md) ·
@@ -182,7 +184,7 @@ cargo doc --no-deps --open
 
 ## API Stability
 
-Version 0.1.6 preserves the Rust API from 0.1.5. The function, solver settings,
+Version 0.1.7 preserves the Rust API from 0.1.6. The function, solver settings,
 methods, report and errors are available through `schubert_kernels::prelude`.
 See the [changelog](CHANGELOG.md) for versioned changes.
 

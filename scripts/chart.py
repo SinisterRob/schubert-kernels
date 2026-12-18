@@ -77,5 +77,5 @@ for k in sorted({int(row["rows"]) for row in entries}):
                for m in ("C", "Rust")]
     rows.append((label, *medians))
 chart("staircases", "Littlewood–Richardson Staircases",
-      ("Workload", "LRCalc 2.1 (C)", "v0.1.6 (Rust)"), rows,
+      ("Workload", "LRCalc 2.1 (C)", "v0.1.7 (Rust)"), rows,
       "median of seven one-second windows · C / Rust above 1 favors Rust", True)

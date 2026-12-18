@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.7 — 2026-12-18
+
+- Combine bounded depth-first enumeration with compressed tableau counting.
+  Both paths skip the determined last row and share a single work allowance.
+- Compute common-descent degrees from shape areas and extend the automatic
+  tableau method to low degrees. Method selection and work counters can
+  change for the same input. The Rust API is unchanged.
+- Prove row prefix inequalities and remaining-row bounds in Lean.
+- Refresh the six staircase comparisons with the LRCalc 2.1 C API.
+
 ## 0.1.6 — 2026-12-18
 
 - Add a standalone Lean 4 package for parity, placement rank, coefficient

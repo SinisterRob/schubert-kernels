@@ -6,7 +6,7 @@ use one thread. Timers cover the Rust API, including validation and
 temporary storage. They exclude compilation, parsing and construction of
 inputs. Results vary with compiler settings, machine load and CPU frequency.
 
-## Direct C comparison in v0.1.6
+## Direct C comparison in v0.1.7
 
 ![One coefficient at each staircase size](../assets/staircases.svg)
 
@@ -19,20 +19,31 @@ method selection and arbitrary-precision output. Both programs check
 the result of each call against an untimed first result. The driver also
 checks agreement between programs. Neither uses Python inside the timer.
 
-| Rows | Coefficient | LRCalc C | Rust v0.1.6 | C time / Rust time |
-| ---: | ---: | ---: | ---: | ---: |
-| 5 | 16 | 232.8 ns | 1.434 µs | 0.16× |
-| 6 | 76 | 844.2 ns | 4.510 µs | 0.19× |
-| 7 | 640 | 9.416 µs | 21.591 µs | 0.44× |
-| 8 | 8,072 | 124.382 µs | 89.875 µs | 1.38× |
-| 9 | 143,488 | 6.448 ms | 0.628 ms | 10.26× |
-| 10 | 5,002,696 | 269.941 ms | 2.908 ms | 92.82× |
+| Rows | Coefficient | LRCalc C | Rust v0.1.7 | C time / Rust time | Auto method |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 5 | 16 | 230.7 ns | 184.2 ns | 1.25× | Enumeration |
+| 6 | 76 | 846.0 ns | 527.1 ns | 1.61× | Enumeration |
+| 7 | 640 | 9.416 µs | 5.174 µs | 1.82× | Enumeration |
+| 8 | 8,072 | 125.279 µs | 60.672 µs | 2.06× | Enumeration |
+| 9 | 143,488 | 6.539 ms | 0.486 ms | 13.45× | Compressed |
+| 10 | 5,002,696 | 271.177 ms | 2.448 ms | 110.76× | Compressed |
 
 For each height $k$, square the staircase $(k-1,k-2,\ldots,0)$.
 Add $\lfloor(k-1)/2\rfloor$ to each part to get the target. For even
 $k$ add another box in each of the first $k/2$ rows. These are six
 related examples. Runtime depends on shape and on how many prefixes
-can share a state. The crossover at eight rows applies to this sweep.
+can share a state. These inputs informed the switch threshold, so the
+ratios describe this family and do not predict performance on arbitrary
+partitions. In particular, the eight-row shape uses 12,883 visits. A
+different skew shape with the same 28 boxes exhausts the 16,384-visit
+probe and restarts with compressed states. See the
+[fallback test](../tests/tableaux.rs).
+
+The [v0.1.6 results](https://github.com/SinisterRob/schubert-kernels/blob/v0.1.6/docs/BENCHMARKS.md)
+use the same protocol and machine in an earlier run. For five rows the
+Rust time fell from 1.434 µs to 184.2 ns. For ten rows it fell from
+2.908 ms to 2.448 ms. These changes include faster shape extraction
+and tighter row bounds as well as the new dispatch.
 
 Each entry is the median of seven mean latencies. Each window runs for
 at least one second and finishes its last call. Clock reads and equality

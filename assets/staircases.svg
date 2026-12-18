@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 398" width="920" height="398" role="img" aria-labelledby="title desc">
 <title id="title">Littlewood–Richardson Staircases</title>
-<desc id="desc">Time per input or batch. Each pair of bars uses a separate linear scale. Orange shows v0.1.6 (Rust), blue shows LRCalc 2.1 (C).</desc>
+<desc id="desc">Time per input or batch. Each pair of bars uses a separate linear scale. Orange shows v0.1.7 (Rust), blue shows LRCalc 2.1 (C).</desc>
 <style>text{font-family:"Segoe UI",Helvetica,Arial,sans-serif;fill:#e6edf3;font-size:13px}.note{fill:#a6b1bf;font-size:12px}.head{fill:#98a5b5;font-size:10px;letter-spacing:.8px;font-weight:bold}.num{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:11px}.new{fill:#ffba72}.old{fill:#80d9ff}.ratio{font-size:13px;font-weight:bold;fill:#ff922f}</style>
 <rect x=".5" y=".5" width="919" height="397" rx="12" fill="#0d1117" stroke="#30363d"/>
 <text x="26" y="36" style="font-size:17px;font-weight:bold">Littlewood–Richardson Staircases</text>
@@ -10,47 +10,47 @@
 <text class="head" x="282" y="91">MEDIAN TIME</text>
 <text class="head" x="893" y="91" text-anchor="end">C / RUST</text>
 <rect x="660" y="26" width="10" height="10" rx="2" fill="#ff7900"/>
-<text x="677" y="36">v0.1.6 (Rust)</text>
+<text x="677" y="36">v0.1.7 (Rust)</text>
 <rect x="785" y="26" width="10" height="10" rx="2" fill="#38bdf8"/>
 <text x="802" y="36">LRCalc 2.1 (C)</text>
 <text x="26" y="126">5 rows · coefficient 16</text>
-<rect x="282" y="110" width="423.00" height="8" rx="2" fill="#ff7900"/>
-<text x="713.00" y="118" class="num new">1.43 µs</text>
-<rect x="282" y="124" width="68.69" height="8" rx="2" fill="#38bdf8"/>
-<text x="358.69" y="132" class="num old">232.8 ns</text>
-<text class="num ratio" style="fill:#80d9ff" x="893" y="126" text-anchor="end">0.16×</text>
+<rect x="282" y="110" width="337.74" height="8" rx="2" fill="#ff7900"/>
+<text x="627.74" y="118" class="num new">184.2 ns</text>
+<rect x="282" y="124" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="132" class="num old">230.7 ns</text>
+<text class="num ratio" x="893" y="126" text-anchor="end">1.25×</text>
 <rect x="18" y="144" width="884" height="40" rx="6" fill="#12181f"/>
 <text x="26" y="169">6 rows · coefficient 76</text>
-<rect x="282" y="153" width="423.00" height="8" rx="2" fill="#ff7900"/>
-<text x="713.00" y="161" class="num new">4.51 µs</text>
-<rect x="282" y="167" width="79.18" height="8" rx="2" fill="#38bdf8"/>
-<text x="369.18" y="175" class="num old">844.2 ns</text>
-<text class="num ratio" style="fill:#80d9ff" x="893" y="169" text-anchor="end">0.19×</text>
+<rect x="282" y="153" width="263.55" height="8" rx="2" fill="#ff7900"/>
+<text x="553.55" y="161" class="num new">527.1 ns</text>
+<rect x="282" y="167" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="175" class="num old">846.0 ns</text>
+<text class="num ratio" x="893" y="169" text-anchor="end">1.61×</text>
 <text x="26" y="212">7 rows · coefficient 640</text>
-<rect x="282" y="196" width="423.00" height="8" rx="2" fill="#ff7900"/>
-<text x="713.00" y="204" class="num new">21.6 µs</text>
-<rect x="282" y="210" width="184.47" height="8" rx="2" fill="#38bdf8"/>
-<text x="474.47" y="218" class="num old">9.42 µs</text>
-<text class="num ratio" style="fill:#80d9ff" x="893" y="212" text-anchor="end">0.44×</text>
+<rect x="282" y="196" width="232.43" height="8" rx="2" fill="#ff7900"/>
+<text x="522.43" y="204" class="num new">5.17 µs</text>
+<rect x="282" y="210" width="423.00" height="8" rx="2" fill="#38bdf8"/>
+<text x="713.00" y="218" class="num old">9.42 µs</text>
+<text class="num ratio" x="893" y="212" text-anchor="end">1.82×</text>
 <rect x="18" y="230" width="884" height="40" rx="6" fill="#12181f"/>
 <text x="26" y="255">8 rows · coefficient 8,072</text>
-<rect x="282" y="239" width="305.65" height="8" rx="2" fill="#ff7900"/>
-<text x="595.65" y="247" class="num new">89.9 µs</text>
+<rect x="282" y="239" width="204.86" height="8" rx="2" fill="#ff7900"/>
+<text x="494.86" y="247" class="num new">60.7 µs</text>
 <rect x="282" y="253" width="423.00" height="8" rx="2" fill="#38bdf8"/>
-<text x="713.00" y="261" class="num old">124 µs</text>
-<text class="num ratio" x="893" y="255" text-anchor="end">1.38×</text>
+<text x="713.00" y="261" class="num old">125 µs</text>
+<text class="num ratio" x="893" y="255" text-anchor="end">2.06×</text>
 <text x="26" y="298">9 rows · coefficient 143,488</text>
-<rect x="282" y="282" width="41.22" height="8" rx="2" fill="#ff7900"/>
-<text x="331.22" y="290" class="num new">628 µs</text>
+<rect x="282" y="282" width="31.46" height="8" rx="2" fill="#ff7900"/>
+<text x="321.46" y="290" class="num new">486 µs</text>
 <rect x="282" y="296" width="423.00" height="8" rx="2" fill="#38bdf8"/>
-<text x="713.00" y="304" class="num old">6.45 ms</text>
-<text class="num ratio" x="893" y="298" text-anchor="end">10.26×</text>
+<text x="713.00" y="304" class="num old">6.54 ms</text>
+<text class="num ratio" x="893" y="298" text-anchor="end">13.45×</text>
 <rect x="18" y="316" width="884" height="40" rx="6" fill="#12181f"/>
 <text x="26" y="341">10 rows · coefficient 5,002,696</text>
-<rect x="282" y="325" width="4.56" height="8" rx="2" fill="#ff7900"/>
-<text x="294.56" y="333" class="num new">2.91 ms</text>
+<rect x="282" y="325" width="3.82" height="8" rx="2" fill="#ff7900"/>
+<text x="293.82" y="333" class="num new">2.45 ms</text>
 <rect x="282" y="339" width="423.00" height="8" rx="2" fill="#38bdf8"/>
-<text x="713.00" y="347" class="num old">270 ms</text>
-<text class="num ratio" x="893" y="341" text-anchor="end">92.82×</text>
+<text x="713.00" y="347" class="num old">271 ms</text>
+<text class="num ratio" x="893" y="341" text-anchor="end">110.76×</text>
 <text class="note" x="26" y="383">Intel Core i9-14900K · Rust 1.97.0 · single thread · median of seven one-second windows · C / Rust above 1 favors Rust</text>
 </svg>
