@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 548" width="920" height="548" role="img" aria-labelledby="title desc">
+<title id="title">Balanced staircase squares · v0.1.8</title>
+<desc id="desc">Time per coefficient on a logarithmic scale. Orange shows Rust on 5–15 rows, blue shows LRCalc C on 5–10 rows.</desc>
+<style>text{font:13px "Segoe UI",Helvetica,Arial,sans-serif;fill:#e6edf3}.note{fill:#a6b1bf;font-size:12px}.head{fill:#a6b1bf;font-size:10px;letter-spacing:.7px;font-weight:bold}.num{font:12px Consolas,"DejaVu Sans Mono",monospace}.rust{fill:#ffad62}.c{fill:#80d9ff}</style>
+<rect x=".5" y=".5" width="919" height="547" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="25" y="34" style="font-size:18px;font-weight:bold">Balanced staircase squares</text>
+<text x="25" y="55" class="note">Time per exact coefficient · logarithmic scale · lower is faster</text>
+<circle cx="633" cy="33" r="5" fill="#ff7900"/><text x="646" y="37">Rust v0.1.8</text>
+<circle cx="754" cy="33" r="5" fill="#38bdf8"/><text x="767" y="37">LRCalc 2.1 (C)</text>
+<path d="M25 70H895M25 500H895" stroke="#30363d"/>
+<text class="head" x="59" y="92" text-anchor="end">ROWS</text>
+<text class="head" x="244" y="92" text-anchor="end">COEFFICIENT</text>
+<text class="head" x="707" y="92" text-anchor="end">RUST</text>
+<text class="head" x="797" y="92" text-anchor="end">C</text>
+<text class="head" x="893" y="92" text-anchor="end">C / RUST</text>
+<text class="head" x="282" y="92" text-anchor="middle">100 ns</text>
+<path d="M282 103V493" stroke="#29323e" stroke-dasharray="3 4"/>
+<text class="head" x="329" y="92" text-anchor="middle">1 µs</text>
+<path d="M329 103V493" stroke="#29323e" stroke-dasharray="3 4"/>
+<text class="head" x="376" y="92" text-anchor="middle">10 µs</text>
+<path d="M376 103V493" stroke="#29323e" stroke-dasharray="3 4"/>
+<text class="head" x="423" y="92" text-anchor="middle">100 µs</text>
+<path d="M423 103V493" stroke="#29323e" stroke-dasharray="3 4"/>
+<text class="head" x="470" y="92" text-anchor="middle">1 ms</text>
+<path d="M470 103V493" stroke="#29323e" stroke-dasharray="3 4"/>
+<text class="head" x="517" y="92" text-anchor="middle">10 ms</text>
+<path d="M517 103V493" stroke="#29323e" stroke-dasharray="3 4"/>
+<text class="head" x="564" y="92" text-anchor="middle">100 ms</text>
+<path d="M564 103V493" stroke="#29323e" stroke-dasharray="3 4"/>
+<text class="head" x="611" y="92" text-anchor="middle">1 s</text>
+<path d="M611 103V493" stroke="#29323e" stroke-dasharray="3 4"/>
+<text class="num" x="56" y="124" text-anchor="end">5</text>
+<text class="num" x="244" y="124" text-anchor="end">16</text>
+<text class="num rust" x="707" y="124" text-anchor="end">194.0 ns</text>
+<text class="num c" x="797" y="124" text-anchor="end">233.3 ns</text>
+<text class="num" x="893" y="124" text-anchor="end">1.20×</text>
+<path d="M295.53 116L299.29 124" stroke="#748394" stroke-width="1.5"/>
+<circle cx="295.53" cy="116" r="4.2" fill="#ff7900"/>
+<circle cx="299.29" cy="124" r="4.2" fill="#38bdf8"/>
+<rect x="17" y="139" rx="5" width="886" height="34" fill="#8195ac" opacity=".055"/>
+<text class="num" x="56" y="160" text-anchor="end">6</text>
+<text class="num" x="244" y="160" text-anchor="end">76</text>
+<text class="num rust" x="707" y="160" text-anchor="end">550.4 ns</text>
+<text class="num c" x="797" y="160" text-anchor="end">852.5 ns</text>
+<text class="num" x="893" y="160" text-anchor="end">1.55×</text>
+<path d="M316.81 152L325.74 160" stroke="#748394" stroke-width="1.5"/>
+<circle cx="316.81" cy="152" r="4.2" fill="#ff7900"/>
+<circle cx="325.74" cy="160" r="4.2" fill="#38bdf8"/>
+<text class="num" x="56" y="196" text-anchor="end">7</text>
+<text class="num" x="244" y="196" text-anchor="end">640</text>
+<text class="num rust" x="707" y="196" text-anchor="end">5.06 µs</text>
+<text class="num c" x="797" y="196" text-anchor="end">9.62 µs</text>
+<text class="num" x="893" y="196" text-anchor="end">1.90×</text>
+<path d="M362.10 188L375.20 196" stroke="#748394" stroke-width="1.5"/>
+<circle cx="362.10" cy="188" r="4.2" fill="#ff7900"/>
+<circle cx="375.20" cy="196" r="4.2" fill="#38bdf8"/>
+<rect x="17" y="211" rx="5" width="886" height="34" fill="#8195ac" opacity=".055"/>
+<text class="num" x="56" y="232" text-anchor="end">8</text>
+<text class="num" x="244" y="232" text-anchor="end">8,072</text>
+<text class="num rust" x="707" y="232" text-anchor="end">19.8 µs</text>
+<text class="num c" x="797" y="232" text-anchor="end">128 µs</text>
+<text class="num" x="893" y="232" text-anchor="end">6.48×</text>
+<path d="M389.95 224L428.09 232" stroke="#748394" stroke-width="1.5"/>
+<circle cx="389.95" cy="224" r="4.2" fill="#ff7900"/>
+<circle cx="428.09" cy="232" r="4.2" fill="#38bdf8"/>
+<text class="num" x="56" y="268" text-anchor="end">9</text>
+<text class="num" x="244" y="268" text-anchor="end">143,488</text>
+<text class="num rust" x="707" y="268" text-anchor="end">32.5 µs</text>
+<text class="num c" x="797" y="268" text-anchor="end">6.63 ms</text>
+<text class="num" x="893" y="268" text-anchor="end">203.82×</text>
+<path d="M400.08 260L508.62 268" stroke="#748394" stroke-width="1.5"/>
+<circle cx="400.08" cy="260" r="4.2" fill="#ff7900"/>
+<circle cx="508.62" cy="268" r="4.2" fill="#38bdf8"/>
+<rect x="17" y="283" rx="5" width="886" height="34" fill="#8195ac" opacity=".055"/>
+<text class="num" x="56" y="304" text-anchor="end">10</text>
+<text class="num" x="244" y="304" text-anchor="end">5,002,696</text>
+<text class="num rust" x="707" y="304" text-anchor="end">221 µs</text>
+<text class="num c" x="797" y="304" text-anchor="end">276 ms</text>
+<text class="num" x="893" y="304" text-anchor="end">1,245.69×</text>
+<path d="M439.21 296L584.70 304" stroke="#748394" stroke-width="1.5"/>
+<circle cx="439.21" cy="296" r="4.2" fill="#ff7900"/>
+<circle cx="584.70" cy="304" r="4.2" fill="#38bdf8"/>
+<text class="num" x="56" y="340" text-anchor="end">11</text>
+<text class="num" x="244" y="340" text-anchor="end">187,165,184</text>
+<text class="num rust" x="707" y="340" text-anchor="end">231 µs</text>
+<text class="note" x="797" y="340" text-anchor="end">—</text>
+<text class="note" x="893" y="340" text-anchor="end">—</text>
+<circle cx="440.06" cy="332" r="4.2" fill="#ff7900"/>
+<rect x="17" y="355" rx="5" width="886" height="34" fill="#8195ac" opacity=".055"/>
+<text class="num" x="56" y="376" text-anchor="end">12</text>
+<text class="num" x="244" y="376" text-anchor="end">18,383,920,256</text>
+<text class="num rust" x="707" y="376" text-anchor="end">2.45 ms</text>
+<text class="note" x="797" y="376" text-anchor="end">—</text>
+<text class="note" x="893" y="376" text-anchor="end">—</text>
+<circle cx="488.30" cy="368" r="4.2" fill="#ff7900"/>
+<text class="num" x="56" y="412" text-anchor="end">13</text>
+<text class="num" x="244" y="412" text-anchor="end">1,445,702,418,432</text>
+<text class="num rust" x="707" y="412" text-anchor="end">2.3 ms</text>
+<text class="note" x="797" y="412" text-anchor="end">—</text>
+<text class="note" x="893" y="412" text-anchor="end">—</text>
+<circle cx="486.98" cy="404" r="4.2" fill="#ff7900"/>
+<rect x="17" y="427" rx="5" width="886" height="34" fill="#8195ac" opacity=".055"/>
+<text class="num" x="56" y="448" text-anchor="end">14</text>
+<text class="num" x="244" y="448" text-anchor="end">404,444,750,328,192</text>
+<text class="num rust" x="707" y="448" text-anchor="end">37.1 ms</text>
+<text class="note" x="797" y="448" text-anchor="end">—</text>
+<text class="note" x="893" y="448" text-anchor="end">—</text>
+<circle cx="543.77" cy="440" r="4.2" fill="#ff7900"/>
+<text class="num" x="56" y="484" text-anchor="end">15</text>
+<text class="num" x="244" y="484" text-anchor="end">66,795,497,149,005,824</text>
+<text class="num rust" x="707" y="484" text-anchor="end">20.7 ms</text>
+<text class="note" x="797" y="484" text-anchor="end">—</text>
+<text class="note" x="893" y="484" text-anchor="end">—</text>
+<circle cx="531.87" cy="476" r="4.2" fill="#ff7900"/>
+<text class="note" x="25" y="527" text-anchor="start">Intel Core i9-14900K · single thread · median of seven one-second windows · C measured through 10 rows</text>
+</svg>

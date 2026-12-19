@@ -1,5 +1,6 @@
-"""Render the README comparison from the recorded nanosecond medians."""
+"""Render README charts from recorded latency samples."""
 import csv
+import math
 import statistics
 from html import escape
 from pathlib import Path
@@ -79,3 +80,66 @@ for k in sorted({int(row["rows"]) for row in entries}):
 chart("staircases", "Littlewood–Richardson Staircases",
       ("Workload", "LRCalc 2.1 (C)", "v0.1.7 (Rust)"), rows,
       "median of seven one-second windows · C / Rust above 1 favors Rust", True)
+
+
+def tournaments():
+    with (ROOT / "docs/tournaments.tsv").open(encoding="utf-8") as f:
+        samples = list(csv.DictReader(f, delimiter="\t"))
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 548" width="920" height="548" role="img" aria-labelledby="title desc">',
+        '<title id="title">Balanced staircase squares · v0.1.8</title>',
+        '<desc id="desc">Time per coefficient on a logarithmic scale. Orange shows Rust on 5–15 rows, blue shows LRCalc C on 5–10 rows.</desc>',
+        '<style>text{font:13px "Segoe UI",Helvetica,Arial,sans-serif;fill:#e6edf3}.note{fill:#a6b1bf;font-size:12px}.head{fill:#a6b1bf;font-size:10px;letter-spacing:.7px;font-weight:bold}.num{font:12px Consolas,"DejaVu Sans Mono",monospace}.rust{fill:#ffad62}.c{fill:#80d9ff}</style>',
+        '<rect x=".5" y=".5" width="919" height="547" rx="12" fill="#0d1117" stroke="#30363d"/>',
+        '<text x="25" y="34" style="font-size:18px;font-weight:bold">Balanced staircase squares</text>',
+        '<text x="25" y="55" class="note">Time per exact coefficient · logarithmic scale · lower is faster</text>',
+        '<circle cx="633" cy="33" r="5" fill="#ff7900"/><text x="646" y="37">Rust v0.1.8</text>',
+        '<circle cx="754" cy="33" r="5" fill="#38bdf8"/><text x="767" y="37">LRCalc 2.1 (C)</text>',
+        '<path d="M25 70H895M25 500H895" stroke="#30363d"/>',
+    ]
+
+    def label(x, y, text, cls="num", anchor="end"):
+        svg.append(f'<text class="{cls}" x="{x}" y="{y}" text-anchor="{anchor}">{text}</text>')
+
+    for x, title in [(59, "ROWS"), (244, "COEFFICIENT"), (707, "RUST"), (797, "C"), (893, "C / RUST")]:
+        label(x, 92, title, "head")
+    for i, tick in enumerate(["100 ns", "1 µs", "10 µs", "100 µs", "1 ms", "10 ms", "100 ms", "1 s"]):
+        x = 282 + i*47
+        label(x, 92, tick, "head", "middle")
+        svg.append(f'<path d="M{x} 103V493" stroke="#29323e" stroke-dasharray="3 4"/>')
+    for n in range(5, 16):
+        group = [r for r in samples if int(r["rows"]) == n]
+        values = {int(r["coefficient"]) for r in group}
+        if len(values) != 1:
+            raise ValueError(f"Check {n}-row results")
+        y = 120 + (n-5)*36
+        if n % 2 == 0:
+            svg.append(f'<rect x="17" y="{y-17}" rx="5" width="886" height="34" fill="#8195ac" opacity=".055"/>')
+        label(56, y+4, n)
+        label(244, y+4, f"{values.pop():,}")
+        positions = []
+        medians = []
+        for method, x, cls in [("Rust", 707, "rust"), ("C", 797, "c")]:
+            times = [float(r["ns"]) for r in group if r["method"] == method]
+            if method == "C" and n > 10:
+                label(x, y+4, "—", "note")
+                continue
+            if len(times) != 7:
+                raise ValueError(f"Expected seven {method} windows for {n} rows")
+            ns = statistics.median(times)
+            medians.append(ns)
+            label(x, y+4, duration(ns), "num "+cls)
+            positions.append(282 + 47*math.log10(ns/100))
+        if len(medians) == 2:
+            label(893, y+4, f"{medians[1]/medians[0]:,.2f}×")
+            svg.append(f'<path d="M{positions[0]:.2f} {y-4}L{positions[1]:.2f} {y+4}" stroke="#748394" stroke-width="1.5"/>')
+        else:
+            label(893, y+4, "—", "note")
+        for pos, dy, color in zip(positions, [-4, 4], ["#ff7900", "#38bdf8"]):
+            svg.append(f'<circle cx="{pos:.2f}" cy="{y+dy}" r="4.2" fill="{color}"/>')
+    label(25, 527, "Intel Core i9-14900K · single thread · median of seven one-second windows · C measured through 10 rows", "note", "start")
+    svg.append("</svg>")
+    (ROOT / "assets/tournaments.svg").write_text("\n".join(svg)+"\n", encoding="utf-8")
+
+
+tournaments()

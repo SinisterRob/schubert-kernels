@@ -30,10 +30,16 @@ of each letter must be at least the count of the next letter.
 
 ### Choosing the search
 
-After block and family reductions, automatic mode uses tableaux for
-common-descent triples of target degree at most 96. For these triples,
-shape areas give the degrees directly. The recurrence remains available
-as an independent check.
+After block and family reductions, automatic mode computes shape areas
+and checks grading and containment. It selects [tournament counting](TOURNAMENTS.md)
+for squares of the ordinary staircase with 8 through 16 rows. Above
+target degree 96 it also selects this method when either shape is
+$r(k-1,\ldots,0)$ for $2\le k\le16$ and $r\ge1$. These decisions use
+the shapes of the reduced component. The partition API permits explicit
+selection independently of the permutation method.
+
+For remaining common-descent triples of target degree at most 96, use
+tableaux. The recurrence remains available within its degree bounds.
 
 - With up to 28 boxes to fill, try a depth-first search on fixed arrays.
   The cells store their vertical neighbors and bounds in reading order.
@@ -221,6 +227,10 @@ shared short inversion occurs. The target stays connected in both cases.
 - General components have at most 128 letters. The recurrence limits
   target degree to 96 after duality and caches at most 50,000 states.
   Reaching the cache cap stops insertions and preserves the result.
+- Tournament counting accepts 1–16 rows and at most 255 points per
+  player. The two determinant layers and the score cache each have a
+  200,000-entry limit. Column trials, score lookups and stretched split
+  branches share the query budget.
 - Each tableau layer may contain up to 50,000 distinct states. Only the
   current and next layers are needed. Exceeding the cap returns a capacity error.
 - Placement components have degree at most 32. The query may emit at

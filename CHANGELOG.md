@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.8 — 2026-12-18
+
+- Add `Kernel::staircase` and `--staircase SCALE` for exact products with
+  an ordinary or stretched staircase. Expose score groups, cache size
+  and work in `TournamentReport`.
+- Select tournament counting automatically for eligible Grassmannian
+  triples. Work counts can change. Add `Error::InvalidPartition`.
+- Prove pair factorization, score arithmetic, signed merging and a
+  four-prefix cancellation in Lean.
+- Extend the benchmark through 15 rows and compare with compiled LRCalc
+  through ten. Add independent finite-grid checks and a seeded LRCalc script.
+
 ## 0.1.7 — 2026-12-18
 
 - Combine bounded depth-first enumeration with compressed tableau counting.

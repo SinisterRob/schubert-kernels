@@ -24,8 +24,8 @@ method for a single coefficient, or check the result independently using
 binary placement rank.
 
 The [Lean 4 package](docs/VERIFICATION.md) verifies the placement rank
-identity, compressed rank certificates and tableau pruning bounds. The
-Rust API works without Lean.
+identity, compressed rank certificates, tableau pruning bounds and signed
+tournament cancellations. The Rust API works without Lean.
 
 ## Installation
 
@@ -41,7 +41,7 @@ To use the library in another Rust project, add the tagged Git dependency.
 
 ```toml
 [dependencies]
-schubert-kernels = { git = "https://github.com/SinisterRob/schubert-kernels.git", tag = "v0.1.7" }
+schubert-kernels = { git = "https://github.com/SinisterRob/schubert-kernels.git", tag = "v0.1.8" }
 ```
 
 ## Getting Started
@@ -71,6 +71,27 @@ Run [the example](examples/quickstart.rs) with `cargo run --release --example qu
 Coefficient 4 from 4 intermediate diagrams
 ```
 
+## Staircase Products
+
+Compute a Littlewood–Richardson coefficient directly from partitions.
+For $n$ rows, the second factor is a positive integer multiple of
+$\delta=(n-1,\ldots,0)$. Include trailing zeros to specify $n$.
+
+```rust
+use schubert_kernels::prelude::*;
+
+fn main() -> Result<(), Error> {
+    let report = Kernel::new().staircase(&[4,3,2,1,0], &[6,5,4,3,2], 1)?;
+    assert_eq!(report.value, 16u32.into());
+    assert_eq!(report.groups, 2);
+    Ok(())
+}
+```
+
+The solver combines signed terms with the same possible continuations
+before counting games. Read the [derivation and cancellation example](docs/TOURNAMENTS.md)
+or run `cargo run --release --locked --example tournament`.
+
 ## Choosing a Method
 
 | API | Use it for |
@@ -78,13 +99,14 @@ Coefficient 4 from 4 intermediate diagrams
 | `coefficient(&u, &v, &w)` | One exact `BigUint` result with automatic method selection |
 | `Kernel::new().solve(&u, &v, &w)` | The result plus work, block reuse and shortcut counters |
 | `Kernel::new().batch(&queries)` | Ordered results with reuse for duplicate triples and exchanged factors |
-| `Method::Recurrence` | Divided differences and lower Bruhat covers, bypassing both shortcuts |
+| `Kernel::new().staircase(&lambda, &target, scale)` | Exact partition query with score groups, cached states and work counters |
+| `Method::Recurrence` | Divided differences and lower Bruhat covers, bypassing automatic shortcuts |
 | `Method::Placement` | Independent calculation over the binary field, including polynomial dependency elimination |
 
-Automatic mode recognizes the binary supplier family and uses
-Littlewood–Richardson tableaux for eligible Grassmannian triples.
-For up to 28 boxes it tries a bounded depth-first search. Larger or
-highly branching shapes use dynamic programming to merge equal states.
+Automatic mode recognizes the binary supplier family and selects
+tournament counting for eligible staircases. The tableau solver tries
+bounded depth-first search for up to 28 boxes and merges states on larger
+or highly branching shapes.
 See [Algorithms](docs/ALGORITHMS.md) for the selection rules.
 
 Each distinct query in a batch gets its own work budget. A batch returns
@@ -98,6 +120,8 @@ Use commas when a permutation contains multi-digit entries.
 The CLI writes the integer to stdout and optional diagnostics to stderr.
 
 ```sh
+schubert-kernels --staircase 1 --stats 4,3,2,1,0 6,5,4,3,2
+# 16
 schubert-kernels --placement --stats 2154376 1354276 3465172
 # 3
 schubert-kernels --limit 100000 2,1,3,4,5,6,7,8,9,10 1,2,3,4,5,6,7,8,9,10 2,1,3,4,5,6,7,8,9,10
@@ -106,21 +130,24 @@ schubert-kernels --limit 100000 2,1,3,4,5,6,7,8,9,10 1,2,3,4,5,6,7,8,9,10 2,1,3,
 
 ## Benchmarks
 
-On six staircase inputs the Rust API took **184 ns to 2.45 ms** per
-coefficient. The largest returned **5,002,696** in **2.45 ms**, compared
-with **271.18 ms** through the LRCalc 2.1 C API. The ratios below apply
-to this family on one Intel Core i9-14900K thread. Each bar shows the
-median time per call over seven timed windows.
+On the ten-row staircase square, **v0.1.8 took 0.221 ms** to return
+**5,002,696**. LRCalc 2.1 took **275.64 ms** through its C API.
+The 15-row case produced **66,795,497,149,005,824** in **20.72 ms**.
 
 <p align="center">
-  <img src="assets/staircases.svg" alt="Six Littlewood–Richardson staircases. LRCalc C time divided by Rust time ranges from 1.25 times for five rows to 110.76 times for ten." width="100%" />
+  <img src="assets/tournaments.svg" alt="Single-thread Rust latencies from 194 ns to 37.1 ms for five through fifteen rows, with compiled C comparisons through ten rows." width="100%" />
 </p>
 
+Each point is the median of seven timed windows on one i9-14900K thread.
+These ratios describe the selected shapes. The C comparison ends at ten rows.
+
 [Protocol and comparison](docs/BENCHMARKS.md) ·
-[Raw samples](docs/staircases.tsv) · [Run the comparison](scripts/compare/run.sh)
+[Raw samples](docs/tournaments.tsv) · [Run the comparison](scripts/compare/run.sh)
 
 <details>
 <summary>Earlier releases and benchmark commands</summary>
+
+On the ten-row input, v0.1.7 used compressed tableaux and took 2.448 ms.
 
 On the same CPU, v0.1.5 computed 395,816 coefficients per second over
 seven seconds of repeated degree-ten queries in automatic mode.
@@ -156,7 +183,7 @@ The example produces a six-by-six transition table and a final count of
 **2**. CI compares every entry with a Lean computation using the Pieri rule.
 
 [Proofs, hypotheses and local instructions](docs/VERIFICATION.md) cover
-the seven modules, the axiom audit and the boundary between verified
+the eight modules, the axiom audit and the boundary between verified
 mathematics and tested Rust code. End-to-end Rust correctness remains open.
 
 ## Tests and Limits
@@ -165,7 +192,10 @@ All three modes are tested against **66,995 reference values**, including
 zeros, unequal inputs, and coefficients 2, 3 and 4. [Sources and fixture
 conventions](docs/SOURCES.md) describe the independent calculations.
 A separate [tableau test](tests/tableaux.rs) compares 4,657 graded
-triples in $S_8$ against the recurrence.
+triples in $S_8$ against the recurrence. The [tournament tests](tests/tournament.rs)
+include staircase squares through 15 rows. A separate finite-grid program
+checks the two largest fixtures. The partition API supports up to 16 rows
+with `scale * (rows - 1) <= 255`, subject to work and storage limits.
 
 The default budget is 2,000,000 work units per call. Change it with
 `Kernel::new().work_limit(n)` or `--limit N`. The recurrence handles general
@@ -184,8 +214,9 @@ cargo doc --no-deps --open
 
 ## API Stability
 
-Version 0.1.7 preserves the Rust API from 0.1.6. The function, solver settings,
-methods, report and errors are available through `schubert_kernels::prelude`.
+Version 0.1.8 adds `Kernel::staircase`, `TournamentReport` and
+`Error::InvalidPartition`. Existing permutation calls retain their signatures.
+Automatic selection and work counts can change between versions.
 See the [changelog](CHANGELOG.md) for versioned changes.
 
 ## License

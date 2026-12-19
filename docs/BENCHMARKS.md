@@ -6,6 +6,62 @@ use one thread. Timers cover the Rust API, including validation and
 temporary storage. They exclude compilation, parsing and construction of
 inputs. Results vary with compiler settings, machine load and CPU frequency.
 
+## Balanced staircase squares in v0.1.8
+
+![Time per coefficient for 5 to 15 rows](../assets/tournaments.svg)
+
+For each height $k$, square the staircase $(k-1,\ldots,0)$. Add
+$\lfloor(k-1)/2\rfloor$ to each part to get the target. For even $k$
+add another box in each of the first $k/2$ rows.
+
+| Rows | Coefficient | Signed groups | Cached states | Rust Auto | LRCalc C | C / Rust |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 16 | — | — | 194.0 ns | 233.3 ns | 1.20× |
+| 6 | 76 | — | — | 550.4 ns | 852.5 ns | 1.55× |
+| 7 | 640 | — | — | 5.060 µs | 9.615 µs | 1.90× |
+| 8 | 8,072 | 19 | 69 | 19.810 µs | 128.348 µs | 6.48× |
+| 9 | 143,488 | 17 | 93 | 32.539 µs | 6.632 ms | 203.82× |
+| 10 | 5,002,696 | 185 | 466 | 221.278 µs | 275.643 ms | 1,245.69× |
+| 11 | 187,165,184 | 53 | 511 | 230.691 µs | — | — |
+| 12 | 18,383,920,256 | 1,135 | 3,656 | 2.451 ms | — | — |
+| 13 | 1,445,702,418,432 | 282 | 3,284 | 2.298 ms | — | — |
+| 14 | 404,444,750,328,192 | 14,492 | 36,068 | 37.118 ms | — | — |
+| 15 | 66,795,497,149,005,824 | 1,050 | 24,380 | 20.718 ms | — | — |
+
+Rust times include permutation validation and dispatch via `coefficient`.
+Rows 5–7 use tableau enumeration. Rows 8–15 use tournament counting.
+The [diagnostic example](../examples/tournament.rs) collects group and
+state counts separately. Groups measure the final determinant layer
+after pruning and merging. States count cached score subproblems.
+The 15-row target has a constant offset from the staircase. The 14-row
+target uses two offsets and leaves many more distinct score multisets.
+
+The compiled LRCalc 2.1 client takes prepared partitions through ten
+rows. Both programs repeat each call for seven windows of at least
+one second, checking each result against an untimed call. Each table
+entry is the median of the seven window means. Ratios use the
+[recorded samples](tournaments.tsv) before display rounding. Input
+preparation and compilation are outside the timer. The two methods
+alternate order at each shared height. There is no C timing above ten
+rows. The selected family informed automatic dispatch, so its ratios
+do not predict speedups on unrelated shapes.
+
+For 11–13 rows, a separate tableau run with increased degree, layer
+and work limits gave the same answers. At 14 and 15 rows we used an
+[independent modular calculation](TOURNAMENTS.md#independent-check-of-the-14--and-15-row-results).
+The target degree at 15 rows is 210. The default Rust work budget
+sufficed for every entry.
+
+Run from the repository root on Linux with LRCalc headers and library,
+a C compiler, Python 3 and Rust installed. The chart script reads the
+checked-in samples. The timing script prints fresh samples to stdout.
+
+```sh
+RUSTFLAGS="-C target-cpu=native" bash scripts/compare/run.sh
+cargo run --release --locked --example tournament
+python3 scripts/chart.py
+```
+
 ## Direct C comparison in v0.1.7
 
 ![One coefficient at each staircase size](../assets/staircases.svg)
@@ -51,7 +107,7 @@ checks occur inside each loop. The execution order alternates with height.
 [Raw samples](staircases.tsv) include elapsed seconds and completed calls.
 The ten-row C case has four completed calls per window.
 
-Run `bash scripts/compare/run.sh` from the repository root on Linux with
+For this historical table, run `bash scripts/compare/run.sh` from the v0.1.7 checkout with
 the LRCalc headers and library, a C compiler, Python 3 and Rust installed.
 The recorded Rust library build used `-C target-cpu=native`. To regenerate
 both SVGs from their checked-in measurements run `python3 scripts/chart.py`.

@@ -14,12 +14,14 @@ between them includes a finite comparison on $\mathrm{Gr}(2,4)$.
 | [Cut](../lean/Schubert/Cut.lean) | `stop`, `compress`, `recover` and `binary_family` | Rank bounds and equalities given a factorization, span witnesses or an identity minor, as specified in each theorem |
 | [Grassmannian](../lean/Schubert/Grassmannian.lean) | `transfer` and `grassmannian` | Transfers a supplied Schur expansion to a rectangle under the stated specialization, Giambelli and projection hypotheses |
 | [Tableaux](../lean/Schubert/Tableaux.lean) | `larger_bounds`, `row_cut_iff`, `within_row`, `remaining_rows` and `total_merge` | Verifies bounds on larger letters, prefix inequalities for a descending row, their iteration over the remaining rows and the merge identity when the key determines completions |
+| [Tournament](../lean/Schubert/Tournament.lean) | `pair_product`, `score`, `merge` and `four_paths` | Factors the product of pair differences, checks score arithmetic and signed merging given a common continuation, and proves the four-prefix cancellation for sorted columns and displacements |
 | [FourLines](../lean/Schubert/FourLines.lean) | `eliminate`, `two_lines`, `tangent`, `no_real_line` and `top_count` | Solves the incidence equations in an affine chart and separately computes the four-step Pieri count |
 
 The equality with ordinary Schubert structure constants uses
 [Lam’s theorem](SOURCES.md) externally. The package does not derive that
 theorem, the Littlewood–Richardson rule or the Pieri rule from geometry.
-The factorization and independence hypotheses in `Cut` still require
+The [staircase derivation](TOURNAMENTS.md) also uses the Schur bialternant
+formula and a counting argument outside Lean. The factorization and independence hypotheses in `Cut` still require
 witnesses for concrete inputs. The Lean model does not verify Rust control
 flow, packed keys, integer indexing, resource limits or the compiler.
 
@@ -44,7 +46,7 @@ case and does not establish a general equivalence of the implementations.
 
 Install Elan and the Rust toolchain specified by the repository. Run these
 commands from the repository root using Bash. The Mathlib cache command
-fetches the dependencies used by the seven modules.
+fetches the dependencies used by the eight modules.
 
 ```bash
 (
