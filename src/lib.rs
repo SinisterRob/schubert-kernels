@@ -16,13 +16,17 @@ mod placement;
 mod recurrence;
 mod span;
 mod tableaux;
+mod tournament;
+pub use tournament::TournamentReport;
 
 pub use num_bigint::BigUint;
 use std::{collections::HashMap, fmt};
 
 /// Common imports for coefficient queries.
 pub mod prelude {
-    pub use crate::{BigUint, Error, Kernel, Method, Report, Triple, coefficient};
+    pub use crate::{
+        BigUint, Error, Kernel, Method, Report, TournamentReport, Triple, coefficient,
+    };
 }
 
 /// A calculation never returns an estimate on failure.
@@ -31,6 +35,8 @@ pub mod prelude {
 pub enum Error {
     /// All inputs must have the same positive size.
     SizeMismatch,
+    /// The partition entries or staircase scale are invalid.
+    InvalidPartition(&'static str),
     /// A repeated, zero or out-of-range value, with its input name and one-based position.
     InvalidEntry(&'static str, usize, usize),
     /// The selected method has reached its work allowance.
@@ -45,6 +51,7 @@ impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::SizeMismatch => write!(f, "expected three nonempty permutations of equal size"),
+            Self::InvalidPartition(reason) => f.write_str(reason),
             Self::InvalidEntry(p, i, x) => {
                 write!(f, "invalid or repeated value {x} at position {i} in {p}")
             }
@@ -59,7 +66,7 @@ impl std::error::Error for Error {}
 /// How to evaluate a connected component.
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
 pub enum Method {
-    /// Use recognized families and Grassmannian tableaux before divided differences.
+    /// Use recognized families, tournaments and tableaux before divided differences.
     #[default]
     Auto,
     /// Use the divided-difference recurrence even on a recognized family.
@@ -77,7 +84,7 @@ pub struct Report {
     pub blocks: usize,
     /// Number of repeated components answered from a query-local cache.
     pub reused: usize,
-    /// Components handled by the binary supplier or tableau method.
+    /// Components handled by family, tableau or tournament shortcuts.
     pub shortcuts: usize,
     /// Work charged against the configured limit.
     pub work: usize,

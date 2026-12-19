@@ -1,6 +1,6 @@
 [package]
 name = "schubert-kernels"
-version = "0.1.7"
+version = "0.1.8"
 edition = "2024"
 rust-version = "1.97"
 description = "Exact type A Schubert structure constants by divided differences and binary placement rank"
@@ -11,7 +11,7 @@ categories = ["mathematics", "science"]
 readme = "README.md"
 include = [
     "/src/**", "/tests/**", "/examples/**", "/benches/**", "/docs/**",
-    "/README.md", "/assets/*.svg", "/scripts/chart.py", "/scripts/compare/*",
+    "/README.md", "/assets/*.svg", "/scripts/chart.py", "/scripts/verify_grid.rs", "/scripts/verify_tournaments.py", "/scripts/compare/*",
     "/lean/*.lean", "/lean/Schubert/*.lean", "/lean/lean-toolchain",
     "/lean/lakefile.toml", "/lean/lake-manifest.json", "/LICENSE-*", "/CHANGELOG.md",
 ]

@@ -279,9 +279,6 @@ pub(super) fn try_solve(
     if a + b != c {
         return Ok(Some(BigUint::default()));
     }
-    if c > 96 {
-        return Ok(None);
-    }
     if left[..k]
         .iter()
         .zip(&right[..k])
@@ -289,6 +286,13 @@ pub(super) fn try_solve(
         .any(|((&l, &r), &t)| l.max(r) > t)
     {
         return Ok(Some(BigUint::default()));
+    }
+    if let Some(value) = super::tournament::try_auto(&left[..k], &right[..k], &target[..k], c, run)?
+    {
+        return Ok(Some(value));
+    }
+    if c > 96 {
+        return Ok(None);
     }
     let (inner, demand) = if a < b {
         (&right[..k], &left[..k])

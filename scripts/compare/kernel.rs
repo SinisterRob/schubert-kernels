@@ -3,7 +3,7 @@ use schubert_kernels::coefficient;
 use std::time::Instant;
 fn main() {
     let k: usize = std::env::args().nth(1).unwrap().parse().unwrap();
-    assert!((5..=10).contains(&k));
+    assert!((5..=15).contains(&k));
     let n = 2 * k - 1 + k / 2;
     let perm = |outer: bool| {
         let mut p: Vec<_> = (0..k)

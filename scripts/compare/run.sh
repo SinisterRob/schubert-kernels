@@ -9,9 +9,10 @@ rustc --edition=2024 -C target-cpu=native -O scripts/compare/kernel.rs \
     -L dependency="$target/release/deps" \
     --extern schubert_kernels="$target/release/libschubert_kernels.rlib" -o "$work/rust"
 cc -O3 scripts/compare/baseline.c -llrcalc -o "$work/c"
-for k in 5 6 7 8 9 10; do
+for k in 5 6 7 8 9 10 11 12 13 14 15; do
     order=(c rust)
     if (( k % 2 == 0 )); then order=(rust c); fi
+    if (( k > 10 )); then order=(rust); fi
     for impl in "${order[@]}"; do
         "$work/$impl" "$k"
     done
@@ -31,6 +32,9 @@ with open(sys.argv[1]) as f:
         samples[k, method].append(float(ns))
 print("rows coefficient C_ns Rust_ns C/Rust")
 for k, value in values.items():
+    if (k, "C") not in samples:
+        print(k, value, "-", statistics.median(samples[k, "Rust"]), "-")
+        continue
     c, rust = [statistics.median(samples[k, method]) for method in ("C", "Rust")]
     print(k, value, c, rust, f"{c/rust:.2f}")
 PY

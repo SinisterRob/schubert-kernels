@@ -17,3 +17,7 @@ jobs:
       - run: cargo doc --locked --no-deps
         env:
           RUSTDOCFLAGS: -D warnings
+      - name: Independently check the 14- and 15-row fixtures
+        run: |
+          rustc -O --edition=2024 scripts/verify_grid.rs -o "$RUNNER_TEMP/grid"
+          "$RUNNER_TEMP/grid"

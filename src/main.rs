@@ -4,17 +4,21 @@ use schubert_kernels::prelude::*;
 use std::process::ExitCode;
 
 const HELP: &str = "schubert-kernels [--placement | --recurrence] [--limit N] [--stats] U V W
+schubert-kernels --staircase SCALE [--limit N] [--stats] LAMBDA TARGET
 Compute the coefficient of W in the ordinary type A Schubert product U * V.
 Use digits for small permutations, or separate values with commas.
 
+For a staircase product, supply equally padded comma-separated partitions.
+
+  schubert-kernels --staircase 1 --stats 4,3,2,1,0 6,5,4,3,2
   schubert-kernels 132564 132564 243561
   schubert-kernels --placement --stats 2154376 1354276 3465172
   schubert-kernels 2,1,3 1,2,3 2,1,3
 
 The integer goes to stdout. Diagnostics and errors go to stderr.";
 
-fn parse(text: &str) -> Result<Vec<usize>, String> {
-    if text.contains(',') {
+fn parse(text: &str, partition: bool) -> Result<Vec<usize>, String> {
+    if partition || text.contains(',') {
         text.split(',')
             .map(|s| {
                 s.trim()
@@ -32,6 +36,7 @@ fn parse(text: &str) -> Result<Vec<usize>, String> {
 fn run() -> Result<(), String> {
     let mut kernel = Kernel::new();
     let mut stats = false;
+    let mut scale = None;
     let mut method = None;
     let mut args = std::env::args().skip(1);
     let mut inputs = Vec::new();
@@ -46,6 +51,13 @@ fn run() -> Result<(), String> {
                 return Ok(());
             }
             "--stats" => stats = true,
+            "--staircase" if scale.is_none() => {
+                scale = Some(
+                    args.next()
+                        .and_then(|x| x.parse().ok())
+                        .ok_or("expected a positive integer after --staircase")?,
+                );
+            }
             "--limit" => {
                 kernel = kernel.work_limit(
                     args.next()
@@ -64,8 +76,31 @@ fn run() -> Result<(), String> {
                 });
             }
             _ if arg.starts_with('-') => return Err(format!("unknown option: {arg}")),
-            _ => inputs.push(parse(&arg)?),
+            _ => inputs.push(arg),
         }
+    }
+    let inputs = inputs
+        .iter()
+        .map(|s| parse(s, scale.is_some()))
+        .collect::<Result<Vec<_>, _>>()?;
+    if let Some(r) = scale {
+        if method.is_some() {
+            return Err("select only one method".into());
+        }
+        let [lambda, target] = inputs.as_slice() else {
+            return Err(HELP.into());
+        };
+        let result = kernel
+            .staircase(lambda, target, r)
+            .map_err(|e| e.to_string())?;
+        println!("{}", result.value);
+        if stats {
+            eprintln!(
+                "groups={} states={} work={}",
+                result.groups, result.states, result.work
+            );
+        }
+        return Ok(());
     }
     let [u, v, w] = inputs.as_slice() else {
         return Err(HELP.into());
